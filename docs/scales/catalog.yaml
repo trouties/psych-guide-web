@@ -1,0 +1,868 @@
+# psych-guide Scale Catalog
+# ---------------------------------------------------------------------------
+# Purpose: Central registry of metadata for "live" and "planned / candidate"
+# scales (does not include item content).
+# This is the single source of truth for scale selection and licensing;
+# when implementing a scale (src/data/questionnaires/*.ts), consult this file
+# for source / copyright / translation information. Item text and scoring
+# details remain authoritative in the TS data files.
+#
+# Maintenance conventions:
+#   - For status: live entries, license / access_url must match the
+#     corresponding TS file.
+#   - translation / notes fields have been migrated to
+#     src/data/questionnaires/*.ts; they are no longer maintained here.
+#   - When adding a candidate entry, fill authoritative_source and
+#     validation_evidence with "to be verified" if unconfirmed.
+#     Never fabricate citations / DOIs. Leave blank rather than invent.
+#   - Evidence papers are included on a "nearest-first" basis: original
+#     development paper + key psychometric validation + Chinese-version validity.
+#
+# Field descriptions (schema):
+#   id                  Machine identifier (matches Questionnaire.id in TS,
+#                       kebab-case)
+#   abbr                Common abbreviation
+#   name                Bilingual full name {zh-CN, en}
+#   status              live (released) | planned (decided) |
+#                       considering (under evaluation)
+#   categories          Classification tags (depression / anxiety / stress /
+#                       distress / paranoia / ...)
+#   original_language   Language of original development (en / zh-CN / ...)
+#   items / score_range Item count and total score range (quick reference,
+#                       not authoritative scoring)
+#   authoritative_source  Authoritative source = original development /
+#                         definitive publication (with DOI/PMID)
+#   validation_evidence   List of clinical / psychometric evidence papers
+#                         (validity, reliability, cutoffs, Chinese validation)
+#   license             Copyright and licensing status (public-domain / CC BY /
+#                       free use / restricted, etc.)
+#   access_url          Official / authoritative access URL
+#   maintainer_notes    Internal maintenance notes (not displayed in UI):
+#                       item-id scoring mappings, copyright / license to-dos,
+#                       release status, reminders for risk-item implementation
+#                       (e.g. result page must include crisis help), wording
+#                       cautions, etc.
+# ---------------------------------------------------------------------------
+
+meta:
+  schema_version: 1
+  updated: 2026-06-01
+  legend:
+    status: [live, planned, considering]
+    translation_kind: [authoritative, public-domain, site-translation]
+
+scales:
+  # ===================== Live =====================
+  - id: phq-9
+    abbr: PHQ-9
+    name:
+      zh-CN: 患者健康问卷-9
+      en: Patient Health Questionnaire-9
+    status: live
+    categories: [depression]
+    original_language: en
+    items: 9
+    score_range: 0–27
+    authoritative_source:
+      - "Kroenke, K., Spitzer, R. L., & Williams, J. B. (2001). The PHQ-9: validity of a brief depression severity measure. J Gen Intern Med, 16(9), 606–613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x"
+    validation_evidence:
+      - "Wang, W., Bian, Q., Zhao, Y., et al. (2014). Reliability and validity of the Chinese version of the PHQ-9 in the general population. Gen Hosp Psychiatry, 36(5), 539–544. PMID: 25023953 (cutoff ≥7, sensitivity 0.86 / specificity 0.86)"
+      - "Chinese primary-care validation (cutoff 10: sensitivity 0.87 / specificity 0.81, AUC 0.91, α=0.89, PMID: 23857806)"
+    license: "Free to use — Pfizer released the PHQ family with no copyright restrictions"
+    access_url: https://www.phqscreeners.com/
+    maintainer_notes: "Contains suicidal ideation item (item 9); result page must include crisis help prompt."
+
+  - id: gad-7
+    abbr: GAD-7
+    name:
+      zh-CN: 广泛性焦虑障碍量表-7
+      en: Generalized Anxiety Disorder-7
+    status: live
+    categories: [anxiety]
+    original_language: en
+    items: 7
+    score_range: 0–21
+    authoritative_source:
+      - "Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: the GAD-7. Arch Intern Med, 166(10), 1092–1097. https://doi.org/10.1001/archinte.166.10.1092"
+    validation_evidence:
+      - "Good reliability and validity in Chinese populations; commonly used alongside PHQ-9 (specific Chinese validation reference to be verified)"
+    license: "Free to use — Pfizer released the GAD-7 with no copyright restrictions"
+    access_url: https://www.phqscreeners.com/
+
+  - id: dass-21
+    abbr: DASS-21
+    name:
+      zh-CN: 抑郁-焦虑-压力量表-21
+      en: Depression Anxiety Stress Scales-21
+    status: live
+    categories: [depression, anxiety, stress]
+    original_language: en
+    items: 21
+    score_range: "Each subscale 0–42 (raw score ×2); no combined total reported"
+    authoritative_source:
+      - "Lovibond, S. H., & Lovibond, P. F. (1995). Manual for the Depression Anxiety Stress Scales (2nd ed.). Sydney: Psychology Foundation of Australia."
+    validation_evidence:
+      - "Henry & Crawford (2005), psychometric properties of the DASS-21 short form (Br J Clin Psychol; volume/issue/DOI to be verified)"
+      - "Chinese-version validity to be verified (a Chinese version is widely used and reliability/validity studies exist)"
+    license: "Public domain — DASS released to the public domain by UNSW Psychology Foundation"
+    access_url: http://www2.psy.unsw.edu.au/dass/
+
+  - id: ces-d
+    abbr: CES-D
+    name:
+      zh-CN: 流调中心抑郁量表
+      en: Center for Epidemiologic Studies Depression Scale
+    status: live
+    categories: [depression]
+    original_language: en
+    items: 20
+    score_range: "0–60 (≥16 suggests clinical significance)"
+    authoritative_source:
+      - "Radloff, L. S. (1977). The CES-D scale: A self-report depression scale for research in the general population. Applied Psychological Measurement, 1(3), 385–401. https://doi.org/10.1177/014662167700100306"
+    validation_evidence:
+      - "Cheung, C. K., & Bagley, C. (1998). Validating an American scale in Hong Kong: the CES-D. J Psychology, 132(2), 169–186. PMID: 9529665"
+      - "Multiple additional validations in mainland China — primary care, diabetes, college students, etc. (e.g. PMC4538746)"
+    license: "Public domain — CES-D is in the public domain"
+    access_url: https://cesd-r.com/
+    maintainer_notes: "Reverse-scored items: cesd4/8/12/16."
+
+  - id: pswq
+    abbr: PSWQ
+    name:
+      zh-CN: 宾州州立大学担忧问卷
+      en: Penn State Worry Questionnaire
+    status: live
+    categories: [anxiety]
+    original_language: en
+    items: 16
+    score_range: 16–80
+    authoritative_source:
+      - "Meyer, T. J., Miller, M. L., Metzger, R. L., & Borkovec, T. D. (1990). Development and validation of the Penn State Worry Questionnaire. Behaviour Research and Therapy, 28(6), 487–495. https://doi.org/10.1016/0005-7967(90)90135-6"
+    validation_evidence:
+      - "Behar, E., Alcaine, O., Zuellig, A. R., & Borkovec, T. D. (2003). Screening for generalized anxiety disorder using the Penn State Worry Questionnaire: a receiver operating characteristic analysis. J Behav Ther Exp Psychiatry. (One of the GAD-sample norm sources; GAD screening ROC cutoff 45; volume/issue/DOI to be verified)"
+      - "Fresco, D. M., Mennin, D. S., Heimberg, R. G., & Turk, C. L. (2003). Using the Penn State Worry Questionnaire to identify individuals with generalized anxiety disorder: a receiver operating characteristic analysis. J Behav Ther Exp Psychiatry. (Source of social anxiety (SAD) sample and GAD sample norms; GAD screening ROC cutoff 65; volume/issue/DOI to be verified)"
+      - "Gillis, M. M., Haaga, D. A. F., & Ford, G. T. (1995). Normative values for the Beck Anxiety Inventory, Fear Questionnaire, Penn State Worry Questionnaire, and Social Phobia and Anxiety Inventory. Psychological Assessment. (Non-clinical population norms M≈42.2, SD≈11.5; volume/issue/DOI to be verified)"
+      - "Norman, G. R., Sloan, J. A., & Wyrwich, K. W. (2003). Interpretation of changes in health-related quality of life: the remarkable universality of half a standard deviation. Medical Care. (Basis for the MID = 0.5 SD rule; volume/issue/DOI to be verified)"
+      - "To be verified (intended addition: Chinese-version PSWQ validation)"
+    license: "Public domain — confirmed by original author T. D. Borkovec; see CamCOPS PSWQ notes"
+    access_url: https://camcops.org/
+    maintainer_notes: "Reverse-scored items: pswq1/3/8/10/11; Likert values 1–5. Results are displayed as a norm-gradient band (from v1.1): three norm groups with quartiles — general population 34/42/50 (Gillis 1995), social anxiety 46/56/66 (Fresco 2003), generalized anxiety 58/64/70 (Behar 2003 + Fresco 2003 combined sample); quartile values to be verified. History/trend uses norm-derived four bands (cutpoints = p25 of each group: 16–33 / 34–45 / 46–57 / 58–80). MID = 6 points (half of non-clinical SD≈11.5, 0.5 SD rule, Norman 2003)."
+
+  - id: core-10
+    abbr: CORE-10
+    name:
+      zh-CN: 临床常规评估结果量表-10
+      en: Clinical Outcomes in Routine Evaluation 10
+    status: live
+    categories: [distress]
+    original_language: en
+    items: 10
+    score_range: 0–40
+    authoritative_source:
+      - "Barkham, M., Margison, F., Leach, C., et al. (2001). Service profiling and outcomes benchmarking using the CORE-OM. J Consult Clin Psychol, 69(2), 184–196. PMID: 11393596"
+    validation_evidence:
+      - "To be verified (intended addition: CORE-10 short-form validation Barkham et al. 2013, J Affect Disord; Chinese-version validity)"
+    license: "CC BY-ND 4.0 — CORE System Trust; free reproduction permitted (no derivatives)"
+    access_url: https://www.coresystemtrust.org.uk/
+    maintainer_notes: "CC BY-ND prohibits derivatives; whether a Chinese translation constitutes an 'adaptation' should be confirmed with CORE System Trust. Contains risk item q6 (plans to end one's life); result page must include crisis help prompt."
+
+  - id: gds-15
+    abbr: GDS-15
+    name:
+      zh-CN: 老年抑郁量表(简版)
+      en: Geriatric Depression Scale (Short Form)
+    status: live
+    categories: [depression]
+    original_language: en
+    items: 15
+    score_range: 0–15
+    authoritative_source:
+      - "Sheikh, J. I., & Yesavage, J. A. (1986). Geriatric Depression Scale (GDS): Recent evidence and development of a shorter version. Clinical Gerontologist, 5(1–2), 165–173. https://doi.org/10.1300/J018v05n01_09"
+      - "Yesavage, J. A., Brink, T. L., et al. (1982). Development and validation of a geriatric depression screening scale. J Psychiatr Res, 17(1), 37–49. (GDS-30 original version)"
+    validation_evidence:
+      - "To be verified (intended addition: Chinese-version GDS-15 validation in elderly populations)"
+    license: "Public domain — GDS is in the public domain (Stanford)"
+    access_url: https://web.stanford.edu/~yesavage/GDS.html
+    maintainer_notes: "5 positively worded items (gds1/5/7/11/13) are scored in the reverse direction."
+
+  - id: r-gpts
+    abbr: R-GPTS
+    name:
+      zh-CN: 修订版 Green 等偏执思维量表
+      en: Revised Green et al. Paranoid Thoughts Scale
+    status: live
+    categories: [paranoia]
+    original_language: en
+    items: 18
+    score_range: "Ideas of Reference 0–32 / Persecution 0–40 (subscales; no combined total reported)"
+    authoritative_source:
+      - "Freeman, D., Loe, B. S., Kingdon, D., et al. (2021). The revised Green et al., Paranoid Thoughts Scale (R-GPTS): psychometric properties, severity ranges, and clinical cut-offs. Psychological Medicine, 51(2), 244–253. https://doi.org/10.1017/S0033291719003155"
+    validation_evidence:
+      - "The original paper includes psychometrics, severity bands, and clinical cutoffs (Freeman et al. 2021)."
+      - "Item text (18 items), 0–4 scale anchors (endpoints only), and severity bands have been verified item-by-item against the official Oxford scale PDF (psy.ox.ac.uk, 2026-06-01); Persecution 11+ is clinical level, 18+ suggests possible persecutory delusion (Freeman et al. 2021, Table 1)."
+      - "To be verified (intended addition: Chinese-version R-GPTS validation)"
+    license: "CC BY — Freeman et al. 2021, Psychological Medicine (open access)"
+    access_url: https://www.psy.ox.ac.uk/research/oxford-cognitive-approaches-to-psychosis/resources/assessment-tools/revised-green-et-al-paranoid-thoughts-scale
+    maintainer_notes: "Paranoia-themed content; item wording and result page copy require careful treatment. Scale is a 0–4 five-point numeric rating (all options selectable), endpoint anchors only: 0=Not at all, 4=Totally (verified against official Oxford PDF 2026-06-01; the 'Somewhat' midpoint anchor from the original GPTS was removed in the revision — do not re-add it). Persecution 11+ is clinical level; 18+ suggests possible persecutory delusion."
+
+  # ===================== Planned / Considering =====================
+  # The entries below are candidates. Fields marked "to be verified" for
+  # authoritative_source / validation_evidence / license must be confirmed
+  # before implementation — never fabricate citations. original_language and
+  # items are general-knowledge values; please double-check before use.
+  - id: phq-15
+    abbr: PHQ-15
+    name:
+      zh-CN: 患者健康问卷躯体症状量表-15
+      en: Patient Health Questionnaire-15 (Somatic)
+    status: live
+    categories: [somatic]
+    original_language: en
+    items: 15
+    score_range: 0–30
+    authoritative_source:
+      - "Kroenke, K., Spitzer, R. L., & Williams, J. B. (2002). The PHQ-15: Validity of a new measure for evaluating the severity of somatic symptoms. Psychosomatic Medicine, 64(2), 258–266. https://doi.org/10.1097/00006842-200203000-00008"
+    validation_evidence:
+      - "To be verified (PHQ-2/PHQ-4 have been used and validated in Chinese populations alongside the PHQ system; PHQ-15 has Chinese-language usage)"
+    license: "Free to use — public domain, same as the PHQ series (released by Pfizer 2010)"
+    access_url: https://www.phqscreeners.com/
+    maintainer_notes: "Item 4 applies to females only; item notes that non-applicable respondents should select 0 (system enforces answering all items). Time window is 'last four weeks' (fourWeeks), unlike PHQ-9's two weeks. Citation verified against OpenScales OSD."
+
+  # ---- Candidates expanded from docs/scales/psych-guide scale catalog.md (2026-05-31) ----
+  # All entries below are 'considering'; DOIs/volume-issue not provided are
+  # marked 'to be verified' per the catalog — do not invent them.
+  # Several have restricted licenses (paid / proprietary / require permission);
+  # confirm each entry's licensing before implementing publicly accessible
+  # complete item sets.
+
+  # ----- Depression -----
+  - id: phq-a
+    abbr: PHQ-A
+    name:
+      zh-CN: 青少年版患者健康问卷
+      en: Patient Health Questionnaire for Adolescents
+    status: considering
+    categories: [depression, child]
+    original_language: en
+    items: 9
+    score_range: 0–27
+    authoritative_source:
+      - "Johnson, J. G., Harris, E. S., Spitzer, R. L., & Williams, J. B. W. (2002). The Patient Health Questionnaire for Adolescents. J Adolesc Health, 30(3), 196–204. PMID: 11869927"
+    validation_evidence:
+      - "To be verified (adolescent Chinese-language usage exists; full Chinese reliability/validity reference to be verified; parent instrument PHQ-9 has thorough Chinese validation)"
+    license: "Free to use — public domain (same as PHQ series; no permission required)"
+    access_url: https://www.phqscreeners.com/
+    maintainer_notes: "Contains suicidal ideation item; result page must include crisis help prompt."
+
+  - id: bdi-ii
+    abbr: BDI-II
+    name:
+      zh-CN: 贝克抑郁量表第二版
+      en: Beck Depression Inventory-II
+    status: considering
+    categories: [depression]
+    original_language: en
+    items: 21
+    score_range: 0–63
+    authoritative_source:
+      - "Beck, A. T., Steer, R. A., & Brown, G. K. (1996). BDI-II Manual. San Antonio: Psychological Corporation."
+    validation_evidence:
+      - "To be verified (a Chinese version managed under Pearson licensing exists)"
+    license: "Restricted / paid — © NCS Pearson; copyrighted and requires paid license"
+    access_url: https://www.pearsonassessments.com/
+    maintainer_notes: "License restricted / paid (© Pearson); confirm licensing before implementation. Contains self-harm-related items; result page must include crisis help prompt."
+
+  # ----- Anxiety -----
+  - id: stai
+    abbr: STAI
+    name:
+      zh-CN: 状态-特质焦虑问卷
+      en: State-Trait Anxiety Inventory
+    status: considering
+    categories: [anxiety]
+    original_language: en
+    items: 40
+    score_range: "State 20–80 / Trait 20–80"
+    authoritative_source:
+      - "Spielberger, C. D., Gorsuch, R. L., & Lushene, R. E. (1970). Manual for the State-Trait Anxiety Inventory. (Form Y revised 1983)"
+    validation_evidence:
+      - "To be verified (Chinese translation and usage exists)"
+    license: "Restricted / paid — © 1968, 1977 Charles D. Spielberger; published by Mind Garden; requires purchase of a License to Administer, billed per administration"
+    access_url: https://www.mindgarden.com/145-state-trait-anxiety-inventory-for-adults
+    maintainer_notes: "Official terms explicitly prohibit delivery over open web and sending items to respondents via email (body or attachment) — not suitable for a publicly accessible web implementation of the complete item set."
+
+  - id: scared
+    abbr: SCARED
+    name:
+      zh-CN: 儿童焦虑性情绪障碍筛查量表
+      en: Screen for Child Anxiety Related Emotional Disorders
+    status: live
+    categories: [anxiety, child]
+    original_language: en
+    items: 41
+    score_range: "0–82 (≥25 suggests anxiety disorder)"
+    authoritative_source:
+      - "Birmaher, B., Brent, D. A., Chiappetta, L., Bridge, J., Monga, S., & Baugher, M. (1999). Psychometric properties of the Screen for Child Anxiety Related Emotional Disorders (SCARED): A replication study. Journal of the American Academy of Child and Adolescent Psychiatry, 38(10), 1230–1236."
+    validation_evidence:
+      - "Su, L., Wang, K., Fan, F., Su, Y., & Gao, X. (2008). Reliability and validity of the SCARED in Chinese children. J Anxiety Disord, 22(4), 612–621. PMID: 17628391 (1,559 children across 12 cities; five-factor structure)"
+    license: "Free to use — developed by the University of Pittsburgh; free for clinical and research use (citation required)"
+    access_url: ""
+    maintainer_notes: "Child/adolescent self-report (ages 8–18); Chinese wording should be accessible to younger readers. Scoring keys for 5 subscales verified across multiple sources (novopsych / AACAP / OHSU, 2026-06-01). Subscale scores and total score are both reported."
+
+  - id: scas
+    abbr: SCAS
+    name:
+      zh-CN: 斯宾塞儿童焦虑量表
+      en: Spence Children's Anxiety Scale
+    status: considering
+    categories: [anxiety, child]
+    original_language: en
+    items: 44
+    score_range: "To be verified (child version 44 items including 6 filler items; parent version 38)"
+    authoritative_source:
+      - "Spence, S. H. (1997/1998). (Specific volume/issue/DOI to be verified — do not fabricate)"
+    validation_evidence:
+      - "Mainland community sample validation (1,878 participants, 6-factor structure, J Anxiety Disord 2012, PMID: 22858899); parent version Italian-Chinese cross-cultural validation (Li et al. 2016, Child Psychiatry Hum Dev)"
+    license: "Restricted — copyright held by Susan Spence; researchers and individual practitioners may download for free; commercial organizations require a commercial license; non-profit / government organizations require prior permission (may involve a fee); items may not be modified, the scale may not be reproduced in full, or resold"
+    access_url: https://www.scaswebsite.com/
+    maintainer_notes: "License prohibits modifying items; confirm permissions before implementation."
+
+  # ----- Stress -----
+  - id: pss-10
+    abbr: PSS-10
+    name:
+      zh-CN: 知觉压力量表-10
+      en: Perceived Stress Scale-10
+    status: live
+    categories: [stress]
+    original_language: en
+    items: 10
+    score_range: 0–40
+    authoritative_source:
+      - "Cohen, S., Kamarck, T., & Mermelstein, R. (1983). A global measure of perceived stress. J Health Soc Behav, 24, 385–396."
+    validation_evidence:
+      - "To be verified (Chinese-version validation exists)"
+    license: "Free to use (research) — © Sheldon Cohen (CMU); free for research; commercial use requires dual permission from Cohen and ASA; Mapi is an exclusive distributor for some users and may charge fees"
+    access_url: https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/
+    maintainer_notes: "Reverse-scored items: pss4/5/7/8. Response options 0–4 (the PhenX OSD's 1–5 scoring and missing reverse-scoring are errors; corrected per Cohen's official version). Bands 0–13 / 14–26 / 27–40 are commonly cited reference segments, not clinical diagnostic cutoffs."
+
+  # ----- Bipolar / Mania -----
+  - id: mdq
+    abbr: MDQ
+    name:
+      zh-CN: 心境障碍问卷
+      en: Mood Disorder Questionnaire
+    status: live
+    categories: [bipolar]
+    original_language: en
+    items: 15
+    score_range: "Part 1: 13 yes/no symptom items (0–13, threshold 7) + Part 2: co-occurrence + Part 3: functional impairment (4 levels); positive determination requires all three parts"
+    authoritative_source:
+      - "Hirschfeld, R. M. A., et al. (2000). Development and validation of a screening instrument for bipolar spectrum disorder: the Mood Disorder Questionnaire. Am J Psychiatry, 157, 1873–1875. https://doi.org/10.1176/appi.ajp.157.11.1873"
+    validation_evidence:
+      - "Yang, H.-C., et al. (2014). Evaluation of MDQ in patients with mood disorders: a multicenter trial across China. PLoS ONE, 9(4), e91895. doi:10.1371/journal.pone.0091895 (CC BY; α≈0.79; using Part 1 only with threshold 7 performed best: BD vs UD sensitivity 0.66 / specificity 0.88)"
+      - "Gan Z., et al. (2012). Validation of the Chinese version of the MDQ. BMC Psychiatry, 12, 8. doi:10.1186/1471-244X-12-8 (Sun Yat-sen University Third Affiliated Hospital; CC BY 2.0; translated with authorization from one of the original developers; 13-item α=0.735, threshold 4, sensitivity 0.72 / specificity 0.73)"
+    license: "© 2000 UTMB — standard distribution version may be reproduced in full with attribution, for screening only not diagnosis; Chinese version (Gan Zhaoyu 2012, BMC) available under CC BY 2.0. Non-commercial self-assessment use on this site."
+    access_url: https://mc3michigan.org/
+    maintainer_notes: "Released 2026-06-02. en items transcribed from © UTMB standard distribution version (SADAG/IBPF PDF, reprinted with permission); zh items transcribed from Gan Zhaoyu 2012 Additional file 1 (CC BY 2.0). Scoring = three-part AND positive determination (Part 1 'yes' count ≥7 AND Part 2=yes AND Part 3≥moderate, per Hirschfeld original); implemented via engine verdict index. Result page additionally displays Part 1 count (threshold 7) + read-only three-part response block, with a note that 'Chinese research recommends Part 1 only'. Original items Q4/Q5 (family history / prior diagnosis, not scored, and absent from the authoritative Chinese translation) are not included. Item 11 removes heteronormative phrasing (opposite sex → sexual partner); see data file localeSources. No suicide/crisis items; no crisis callout required."
+
+  - id: hcl-32
+    abbr: HCL-32
+    name:
+      zh-CN: 轻躁狂自评清单-32
+      en: Hypomania Checklist-32
+    status: considering
+    categories: [bipolar, mania]
+    original_language: en
+    items: 32
+    score_range: "32 hypomanic symptom items (threshold ≥14) + 8 severity/functioning items"
+    authoritative_source:
+      - "Angst, J., et al. (2005). The HCL-32: towards a self-assessment tool for hypomanic symptoms in outpatients. J Affect Disord, 88(2), 217–233."
+    validation_evidence:
+      - "Chinese version translated and validated with permission from original author Angst (300 bipolar + 156 unipolar cases, α=0.88, threshold 14, PMC3112081); additional validations in Taiwan and multiple countries"
+    license: "Restricted (requires author permission) — © Jules Angst and co-authors (J Affect Disord / Elsevier); Chinese translation obtained with prior author permission; research/clinical use generally requires author permission and citation"
+    access_url: ""
+    maintainer_notes: "Permission from original author Angst is required."
+
+  - id: asrm
+    abbr: ASRM
+    name:
+      zh-CN: 奥特曼自评躁狂量表
+      en: Altman Self-Rating Mania Scale
+    status: considering
+    categories: [mania, bipolar]
+    original_language: en
+    items: 5
+    score_range: "0–20 (>5 suggests mania)"
+    authoritative_source:
+      - "Altman, E. G., Hedeker, D., Peterson, J. L., & Davis, J. M. (1997). The Altman Self-Rating Mania Scale. Biological Psychiatry, 42(10), 948–955."
+    validation_evidence:
+      - "To be verified (no dedicated Chinese reliability/validity paper confirmed)"
+    license: "Restricted (broadly free for non-commercial use) — © 1997 Society of Biological Psychiatry / Elsevier; widely available for non-commercial clinical use (commonly via permission from author Altman); commercial use requires licensing"
+    access_url: ""
+
+  # ----- ADHD -----
+  - id: asrs-5
+    abbr: ASRS-5
+    name:
+      zh-CN: DSM-5 成人 ADHD 自评筛查量表
+      en: Adult ADHD Self-Report Screening Scale for DSM-5
+    status: considering
+    categories: [adhd]
+    original_language: en
+    items: 6
+    score_range: to be verified
+    authoritative_source:
+      - "Ustun, B., Adler, L. A., Rudin, C., et al. (2017). The World Health Organization Adult ADHD Self-Report Screening Scale for DSM-5. JAMA Psychiatry, 74(5), 520–526."
+    validation_evidence:
+      - "To be verified (validated in multiple other languages; Chinese validation to be confirmed)"
+    license: "Restricted — free for academic non-commercial use but requires a usage agreement with NYU (DSM-5 weighted scoring algorithm is proprietary); commercial use requires licensing (NYU TOV Licensing)"
+    access_url: https://license.tov.med.nyu.edu/product/asrs6Qscreener
+    maintainer_notes: "Weighted scoring algorithm is proprietary; NYU usage agreement must be signed before implementation."
+
+  # ----- PTSD -----
+  - id: pcl-5
+    abbr: PCL-5
+    name:
+      zh-CN: DSM-5 创伤后应激障碍检查表
+      en: PTSD Checklist for DSM-5
+    status: live
+    categories: [ptsd]
+    original_language: en
+    items: 20
+    score_range: "0–80 (literature thresholds ≥31–33; this site uses 33)"
+    authoritative_source:
+      - "Weathers, F. W., et al. (2013). The PTSD Checklist for DSM-5 (PCL-5). National Center for PTSD; Blevins, C. A., et al. (2015). J Trauma Stress. (Volume/issue/DOI to be verified)"
+    validation_evidence:
+      - "To be verified (Chinese-language version usage and validation studies exist)"
+    license: "Free to use — public domain; the U.S. Department of Veterans Affairs (VA) explicitly states it is in the public domain and not copyrighted (created by government employees)"
+    access_url: https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp
+    maintainer_notes: "Trauma-themed content; item wording and result page copy require careful treatment. Only total score is reported (0–80, cutoff 33); DSM-5 symptom cluster subscales are not implemented (no established severity bands for cluster scores)."
+
+  # ----- OCD -----
+  - id: oci-r
+    abbr: OCI-R
+    name:
+      zh-CN: 强迫症量表修订版
+      en: Obsessive-Compulsive Inventory-Revised
+    status: considering
+    categories: [ocd]
+    original_language: en
+    items: 18
+    score_range: "0–72 (≥21 suggests OCD)"
+    authoritative_source:
+      - "Foa, E. B., Huppert, J. D., Leiberg, S., et al. (2002). The Obsessive-Compulsive Inventory: development and validation of a short version. Psychological Assessment, 14(4), 485–496."
+    validation_evidence:
+      - "To be verified (Chinese-language usage exists; validation status to be confirmed)"
+    license: "Restricted (free for non-commercial use) — © Edna B. Foa 2002; free for non-commercial use with required citation of Foa et al. (2002); commercial projects may require permission"
+    access_url: ""
+
+  - id: ybocs
+    abbr: Y-BOCS
+    name:
+      zh-CN: 耶鲁-布朗强迫量表
+      en: Yale-Brown Obsessive Compulsive Scale
+    status: considering
+    categories: [ocd]
+    original_language: en
+    items: 10
+    score_range: "Core 10 items 0–40 (+ symptom checklist)"
+    authoritative_source:
+      - "Goodman, W. K., et al. (1989). The Yale-Brown Obsessive Compulsive Scale. Arch Gen Psychiatry, 46, 1006–1011."
+    validation_evidence:
+      - "To be verified (Chinese Y-BOCS-II validation exists)"
+    license: "Restricted — copyright restricted (© 1986, 1989); primarily clinician-administered"
+    access_url: ""
+    maintainer_notes: "Primarily a clinician-administered interview format; confirm suitability of a self-report version before implementation."
+
+  # ----- Social Anxiety -----
+  - id: spin
+    abbr: SPIN
+    name:
+      zh-CN: 社交恐惧量表
+      en: Social Phobia Inventory
+    status: considering
+    categories: [social-anxiety]
+    original_language: en
+    items: 17
+    score_range: "0–68 (mini-SPIN 3 items, ≥6 positive)"
+    authoritative_source:
+      - "Connor, K. M., Davidson, J. R. T., et al. (2000). Psychometric properties of the Social Phobia Inventory (SPIN). Br J Psychiatry, 176, 379–386. (mini-SPIN: Connor et al. 2001, Depress Anxiety, 14, 137–140)"
+    validation_evidence:
+      - "To be verified (Chinese (Taiwan) version validation exists)"
+    license: "Restricted (free for non-commercial use with prior permission) — © Jonathan Davidson (scale author, copyright years 1995, 2008, 2014/2015), managed by the same rights holder as the CD-RISC scale series; non-commercial use is free but requires prior written permission; reproduction or distribution in any form without permission is prohibited (covers original and all language translations). Original paper copyright additionally held by the publishing journal (RCPsych, Br J Psychiatry 2000)"
+    access_url: ""
+    maintainer_notes: "Prior written permission from rights holder required; contact mail@cd-risc.com (same management as the CD-RISC scale series)."
+
+  # ----- Sleep -----
+  - id: psqi
+    abbr: PSQI
+    name:
+      zh-CN: 匹兹堡睡眠质量指数
+      en: Pittsburgh Sleep Quality Index
+    status: considering
+    categories: [sleep]
+    original_language: en
+    items: 19
+    score_range: "0–21 (7 components each 0–3; 18 scored items)"
+    authoritative_source:
+      - "Buysse, D. J., Reynolds, C. F., Monk, T. H., Berman, S. R., & Kupfer, D. J. (1989). The Pittsburgh Sleep Quality Index. Psychiatry Research, 28(2), 193–213."
+    validation_evidence:
+      - "Liu Xianchun et al. (1996) Chinese version (healthy adults, college students, insomnia/depression/neurosis patients; α≈0.84, split-half 0.87); nursing staff validation (720 participants, α=0.87, AUC=0.90)"
+    license: "Restricted (free for non-commercial use) — held by University of Pittsburgh (© 1989, 2010); free reproduction for non-commercial research and education with attribution and no modifications; commercial use requires paid license; translations require application through MAPI/eProvide"
+    access_url: https://www.sleep.pitt.edu/psqi
+
+  - id: ais
+    abbr: AIS
+    name:
+      zh-CN: 雅典失眠量表
+      en: Athens Insomnia Scale
+    status: considering
+    categories: [sleep]
+    original_language: en
+    items: 8
+    score_range: "0–24 (threshold ≥6; short form AIS-5)"
+    authoritative_source:
+      - "Soldatos, C. R., Dikeos, D. G., & Paparrigopoulos, T. J. (2000). Athens Insomnia Scale: validation of an instrument based on ICD-10 criteria. J Psychosom Res, 48(6), 555–560. PMID: 11033374"
+    validation_evidence:
+      - "Chinese version exists (CAIS; validated in Taiwan and other settings; nursing and elderly population research) (specific references to be verified)"
+    license: "Restricted — copyright held by Soldatos et al. / Elsevier; widely cited and reproduced in academic literature; strict reproduction requires Elsevier/author permission"
+    access_url: ""
+
+  # ----- Eating Disorders -----
+  - id: scoff
+    abbr: SCOFF
+    name:
+      zh-CN: 进食障碍筛查问卷
+      en: SCOFF Questionnaire
+    status: considering
+    categories: [eating-disorder]
+    original_language: en
+    items: 5
+    score_range: "0–5 (≥2 positive)"
+    authoritative_source:
+      - "Morgan, J. F., Reid, F., & Lacey, J. H. (1999). The SCOFF questionnaire: assessment of a new screening tool for eating disorders. BMJ, 319(7223), 1467–1468."
+    validation_evidence:
+      - "To be verified (multilingual adaptations exist; Chinese-language usage exists)"
+    license: "Free to use — free for clinical and research use; citation of Morgan et al. (1999) required"
+    access_url: ""
+
+  - id: eat-26
+    abbr: EAT-26
+    name:
+      zh-CN: 进食态度测验-26
+      en: Eating Attitudes Test-26
+    status: considering
+    categories: [eating-disorder]
+    original_language: en
+    items: 26
+    score_range: "Three subscales (Dieting, Bulimia & Food Preoccupation, Oral Control) + 5 behavioral items (Chinese validation clinical threshold 14–15)"
+    authoritative_source:
+      - "Garner, D. M., Olmsted, M. P., Bohr, Y., & Garfinkel, P. E. (1982). The Eating Attitudes Test: psychometric features and clinical correlates. Psychological Medicine, 12, 871–878. (Original EAT-40: Garner & Garfinkel 1979)"
+    validation_evidence:
+      - "Kang et al. (2017) validation in mainland Chinese females with eating disorders (α=0.82–0.92, test-retest 0.82, threshold 14–15, European Eating Disorders Review); Lee et al. (2002) Hong Kong; Chinese-version ChEAT child validation"
+    license: "Free to use (with attribution) — eat-26.com states it is provided free with author permission; free for non-diagnostic screening; attribution to Garner 1982 required"
+    access_url: https://www.eat-26.com/
+
+  # ----- Substance Use -----
+  - id: audit
+    abbr: AUDIT
+    name:
+      zh-CN: 酒精使用障碍筛查量表
+      en: Alcohol Use Disorders Identification Test
+    status: live
+    categories: [substance-use]
+    original_language: en
+    items: 10
+    score_range: 0–40
+    authoritative_source:
+      - "Saunders, J. B., Aasland, O. G., Babor, T. F., de la Fuente, J. R., & Grant, M. (1993). Development of the Alcohol Use Disorders Identification Test (AUDIT). Addiction, 88(6), 791–804. https://doi.org/10.1111/j.1360-0443.1993.tb02093.x"
+      - "Babor, T. F., Higgins-Biddle, J. C., Saunders, J. B., & Monteiro, M. G. (2001). AUDIT: The Alcohol Use Disorders Identification Test, Guidelines for Use in Primary Care (2nd ed.). World Health Organization."
+    validation_evidence:
+      - "To be verified (Chinese-language version usage and validation exists)"
+    license: "Free to use (non-commercial only) — WHO-endorsed tool in the public domain; WHO manual states it may be freely accessed, excerpted, reproduced, and translated, but must not be used for sale or commercial purposes"
+    access_url: https://auditscreen.org/
+    maintainer_notes: "OpenScales OSD incorrectly applied item 1's frequency options to items 2–8; corrected per WHO manual. Items 9/10 use 0/2/4 scoring. Severity zones follow WHO manual four zones (0–7 / 8–15 / 16–19 / 20–40), not auditscreen.org's 8–14 / 15–19 boundaries. Skip-logic not implemented (all items answered). WHO license prohibits commercial use — this project is non-commercial."
+
+  # ----- Suicide / Self-harm Risk -----
+  - id: c-ssrs
+    abbr: C-SSRS
+    name:
+      zh-CN: 哥伦比亚自杀严重程度评定量表
+      en: Columbia-Suicide Severity Rating Scale
+    status: considering
+    categories: [suicide-risk]
+    original_language: en
+    items: "Variable (a few items in screening version)"
+    score_range: to be verified
+    authoritative_source:
+      - "Posner, K., et al. (2011). The Columbia-Suicide Severity Rating Scale (C-SSRS). Am J Psychiatry, 168(12), 1266–1277."
+    validation_evidence:
+      - "To be verified (Chinese version exists)"
+    license: "Restricted (free for non-profit) — community and healthcare organizations, federally funded/non-profit research use free (distributed by Columbia Lighthouse Project); clinical trials and commercial use require licensing"
+    access_url: https://cssrs.columbia.edu/
+
+  # ----- General Symptoms / Psychological Distress / Well-being -----
+  - id: bsi
+    abbr: BSI
+    name:
+      zh-CN: 简明症状量表
+      en: Brief Symptom Inventory
+    status: considering
+    categories: [general-symptoms]
+    original_language: en
+    items: 53
+    score_range: "53 items (BSI-18 has 18 items)"
+    authoritative_source:
+      - "Derogatis, L. R., & Melisaratos, N. (1983). The Brief Symptom Inventory: an introductory report. Psychological Medicine, 13, 595–605. (BSI-18: Derogatis 2001)"
+    validation_evidence:
+      - "To be verified (Chinese-language usage exists)"
+    license: "Restricted / paid — © Derogatis; licensed through Pearson; requires purchase and credentials (proprietary)"
+    access_url: https://www.pearsonassessments.com/
+
+  - id: k10
+    abbr: K10
+    name:
+      zh-CN: 凯斯勒心理困扰量表
+      en: Kessler Psychological Distress Scale
+    status: live
+    categories: [distress]
+    original_language: en
+    items: 10
+    score_range: "10–50 (five-level Likert; no reverse-scored items; K6 is the 6-item short form)"
+    authoritative_source:
+      - "Kessler, R. C., Andrews, G., Colpe, L. J., et al. (2002). Short screening scales to monitor population prevalences and trends in non-specific psychological distress. Psychological Medicine, 32(6), 959–976. (Original methodology/development paper)"
+      - "Andrews, G., & Slade, T. (2001). Interpreting scores on the Kessler Psychological Distress Scale (K10). Australian and New Zealand Journal of Public Health, 25(6), 494–497. (Source of the four-band interpretation cutoffs used on this site: 10–15 / 16–21 / 22–29 / 30–50)"
+    validation_evidence:
+      - "Zhou Chengchao, Chu Jie, Wang Ting, et al. (2008). Reliability and validity of the Chinese version of the Kessler 10 (K10). Chinese Journal of Clinical Psychology, 16(6), 627–629. (Verbatim source of zh-CN items and response options used on this site; split-half reliability 0.7076, Cronbach's α=0.8011, test-retest Kappa=0.703)"
+      - "Kessler, R. C., et al. (2003). Screening for serious mental illness in the general population. Arch Gen Psychiatry, 60(2), 184–189. (K6/K10 screening for serious mental illness in the general population)"
+    license: "Free to use (with attribution, non-commercial) — © WHO 2003; Kessler/WHO hold copyright but permit unrestricted free use with copyright notice and citation"
+    access_url: https://www.healthtranslations.vic.gov.au/resources/kessler-10-k10-assessment-form
+    maintainer_notes: "Scoring direction trap: the standard is 'None of the time=1 … All of the time=5'; the Hong Kong 'Tung Wah' web page displays options in reversed visual order, but this is display order not scoring values. This site assigns values 1→5 in ascending order; do not copy list-position indices. Use the 5-level version with total range 10–50 (the circulating 4-level 10–40 variant is non-authoritative and not used here). No reverse-scored items; no multipliers. Interpretation cutoffs follow Andrews & Slade (2001) four bands (continuously covering 10–50); do not reference the HK page's interpretation table which has typographical errors (20–24 / 25–29 bands both incorrectly labeled 'likely to be well'). zh-CN items taken verbatim from Zhou Chengchao 2008 validated version (items 5/9 have minor wording differences from the standard English version; retained as in the validated source). RACGP interview skip-logic not implemented (all items answered). Population quartiles from research are not verifiable, so no norms are included."
+
+  - id: who-5
+    abbr: WHO-5
+    name:
+      zh-CN: WHO-5 幸福感指数
+      en: WHO-5 Well-Being Index
+    status: live
+    categories: [wellbeing]
+    original_language: en
+    items: 5
+    score_range: "0–25 (raw score ×4 = percentage scale 0–100; ≤50 suggests low well-being)"
+    authoritative_source:
+      - "Topp, C. W., Østergaard, S. D., Søndergaard, S., & Bech, P. (2015). The WHO-5 Well-Being Index: A systematic review of the literature. Psychotherapy and Psychosomatics, 84(3), 167–176. https://doi.org/10.1159/000376585"
+    validation_evidence:
+      - "To be verified (Chinese translation exists)"
+    license: "CC BY-NC-SA 3.0 IGO — held by WHO; free for non-commercial use and translation with attribution (copyright transferred to WHO from 2024)"
+    access_url: https://www.who.int/publications/i/item/WHO-ICD-MNH-98.1-Rev2
+    maintainer_notes: "Positive-direction scale (higher = better); scored ×4 to convert to percentage scale (0–100); ≤50 suggests further evaluation warranted. OpenScales places this under restricted/ due to NC-SA restrictions; this project is non-commercial so it qualifies for use."
+
+  - id: promis
+    abbr: PROMIS
+    name:
+      zh-CN: 患者报告结局测量系统(抑郁/焦虑等短表)
+      en: Patient-Reported Outcomes Measurement Information System
+    status: considering
+    categories: [general-symptoms, depression, anxiety]
+    original_language: en
+    items: "Short forms: 4 / 7 / 8 items, etc."
+    score_range: "T-score (mean 50, SD 10); IRT scoring"
+    authoritative_source:
+      - "To be verified (NIH PROMIS, developed from 2004; multiple IRT validation studies, e.g. PROMIS short forms Pain Medicine 2014)"
+    validation_evidence:
+      - "Simplified Chinese versions exist and have been validated (PROMIS-29 Simplified Chinese, pediatric C-Ped-PROMIS depression/anxiety, etc.) (specific references to be verified)"
+    license: "Complex — English and Spanish PROMIS items are publicly available and require no authorization or royalties (individual research/clinical); items are copyright-protected and may not be modified, self-distributed, or translated; Chinese translations require contacting HealthMeasures and paying a distribution fee (currently approximately USD 1,000 per measure per language) with a license"
+    access_url: https://www.healthmeasures.net/explore-measurement-systems/promis
+
+  # ----- Comprehensive Personality / Psychopathology -----
+  - id: mmpi-a
+    abbr: MMPI-A
+    name:
+      zh-CN: 明尼苏达多相人格调查表青少年版
+      en: Minnesota Multiphasic Personality Inventory-Adolescent
+    status: considering
+    categories: [personality, child]
+    original_language: en
+    items: 478
+    score_range: T-scores (per scale)
+    authoritative_source:
+      - "Butcher, J. N., Williams, C. L., Graham, J. R., Archer, R. P., Tellegen, A., Ben-Porath, Y. S., & Kaemmer, B. (1992). MMPI-A Manual. Minneapolis: University of Minnesota Press."
+    validation_evidence:
+      - "Cheung, F. M., & Ho, R. M. (1997). Standardization of the Chinese MMPI-A in Hong Kong: a preliminary study. Psychological Assessment, 9, 499–502; a clinical translation exists for mainland China"
+    license: "Restricted / paid — copyright held by Regents of the University of Minnesota; published by University of Minnesota Press; distributed by Pearson; purchase requires Level C credentials; items not publicly available"
+    access_url: https://www.upress.umn.edu/test-division/mmpi-a/
+
+  - id: mmpi-a-rf
+    abbr: MMPI-A-RF
+    name:
+      zh-CN: 明尼苏达多相人格调查表青少年版-重组版
+      en: MMPI-A Restructured Form
+    status: considering
+    categories: [personality, child]
+    original_language: en
+    items: 241
+    score_range: T-scores (48 scales)
+    authoritative_source:
+      - "Archer, R. P., Handel, R. W., Ben-Porath, Y. S., & Tellegen, A. (2016). MMPI-A-RF Manual. University of Minnesota Press. (Review: Handel 2016, J Clin Psychol Med Settings, 23(4), 361–373, PMID: 27752979)"
+    validation_evidence:
+      - "To be verified (no authoritative Chinese translation or Chinese reliability/validity validation identified)"
+    license: "Restricted / paid — copyright held by Regents of the University of Minnesota; distributed by Pearson; Level C credentials required; per-administration billing"
+    access_url: https://www.upress.umn.edu/test-division/mmpi-a-rf/
+
+  - id: mmpi-3
+    abbr: MMPI-3
+    name:
+      zh-CN: 明尼苏达多相人格调查表第3版
+      en: Minnesota Multiphasic Personality Inventory-3
+    status: considering
+    categories: [personality]
+    original_language: en
+    items: 335
+    score_range: T-scores (52 scales)
+    authoritative_source:
+      - "Ben-Porath, Y. S., & Tellegen, A. (2020). MMPI-3 Manual. University of Minnesota Press."
+    validation_evidence:
+      - "To be verified (University of Minnesota Press has signed an authorized Chinese translation publishing agreement; no publicly available Chinese reliability/validity validation paper identified as of search date)"
+    license: "Restricted / paid — MMPI is a registered trademark of the Regents of the University of Minnesota; published by University of Minnesota Press; distributed by Pearson; purchase requires Level C credentials"
+    access_url: https://www.upress.umn.edu/test-division/mmpi-3/
+
+  # ----- Family Functioning -----
+  - id: faces-iv
+    abbr: FACES IV
+    name:
+      zh-CN: 家庭适应性与凝聚力评价量表第四版
+      en: Family Adaptability and Cohesion Evaluation Scales IV
+    status: considering
+    categories: [family-functioning]
+    original_language: en
+    items: 62
+    score_range: "6 subscales × 7 items (42 total) + Communication 10 + Satisfaction 10"
+    authoritative_source:
+      - "Olson, D. H., Gorall, D. M., & Tiesel, J. W. (2006). FACES IV Package. Minneapolis: Life Innovations. (Validation: Olson 2011, J Marital Fam Ther, 37(1), 64–80, PMID: 21198689)"
+    validation_evidence:
+      - "To be verified (no formal Chinese reliability/validity validation of the 62-item fourth edition identified; Chinese 'China FACES' references typically refer to FACES II-CV)"
+    license: "Restricted / paid — © 2006 Life Innovations; license fee USD 95 (USD 75 for doctoral students); Family Abstract Form must be completed before use; translations available free with translator credit, subject to translation guidelines"
+    access_url: https://www.facesiv.com/
+
+  - id: faces-ii-cv
+    abbr: FACES II-CV
+    name:
+      zh-CN: 家庭亲密度和适应性量表中文版
+      en: FACES II Chinese Version
+    status: considering
+    categories: [family-functioning]
+    original_language: en
+    items: 30
+    score_range: "Cohesion 16 + Adaptability 14 (5-point rating; each item answered twice: perceived/ideal)"
+    authoritative_source:
+      - "Fei Lipeng, Shen Qijie, Zheng Yanping, Zhao Jingping, et al. (1991). Preliminary evaluation of the Family Adaptability and Cohesion Evaluation Scale and the Family Environment Scale. Chinese Mental Health Journal, 5(5), 198–202. (Original FACES II: Olson, Portner & Bell 1982)"
+    validation_evidence:
+      - "Fei Lipeng et al. (1991) formal reliability/validity study (Cohesion α≈0.83–0.85, Adaptability≈0.73; test-retest ≈0.54–0.92; significant positive correlation with FES-CV; Chinese normative reference group of 122 families)"
+    license: "Complex — underlying FACES series copyright belongs to Olson / Life Innovations; the Chinese adaptation is widely cited in Chinese psychometric handbooks and research literature; original instrument copyright has not expired"
+    access_url: ""
+
+  # ----- Antidepressant-related -----
+  - id: odq
+    abbr: ODQ
+    name:
+      zh-CN: 牛津抑郁问卷
+      en: Oxford Depression Questionnaire
+    status: considering
+    categories: [antidepressant-effects]
+    original_language: en
+    items: 26
+    score_range: "Four domains; ODQ-20 (without AC domain) / ODQ-26 (with AC domain)"
+    authoritative_source:
+      - "Price, J., Cole, V., Doll, H., & Goodwin, G. (2012). The Oxford Questionnaire on the Emotional Side-effects of Antidepressants (OQuESA). J Affect Disord, 140(1), 66–74. (Validation: Christensen et al. 2021, J Affect Disord, 294, 924–931)"
+    validation_evidence:
+      - "Chinese-version validation in progress (ClinicalTrials NCT05535270); Japanese version validated (Kato et al., Neuropsychiatr Dis Treat)"
+    license: "Restricted — © University of Oxford; licensed through Oxford University Innovation; use requires a licence; digital deployment requires authorization"
+    access_url: https://innovation.ox.ac.uk/outcome-measures/the-oxford-depression-questionnaire-odq/
+
+  - id: dess-43
+    abbr: DESS-43
+    name:
+      zh-CN: 停药症状清单
+      en: Discontinuation-Emergent Signs and Symptoms
+    status: considering
+    categories: [antidepressant-effects]
+    original_language: en
+    items: 43
+    score_range: "0–43 (1 point each for new symptoms or worsening of existing symptoms)"
+    authoritative_source:
+      - "Rosenbaum, J. F., Fava, M., Hoog, S. L., et al. (1998). Selective serotonin reuptake inhibitor discontinuation syndrome: a randomized clinical trial. Biological Psychiatry, 44(2), 77–87."
+    validation_evidence:
+      - "To be verified (no authoritative Chinese translation or Chinese reliability/validity validation identified; widely used in clinical trials)"
+    license: "Developed by Rosenbaum, Fava, Hoog et al. (1998); published in Biological Psychiatry (Elsevier); widely used in discontinuation clinical trials; no widely documented fixed licensing fee on record"
+    access_url: ""
+
+  # ----- Alexithymia -----
+  - id: tas-20
+    abbr: TAS-20
+    name:
+      zh-CN: 多伦多述情障碍量表-20
+      en: Toronto Alexithymia Scale-20
+    status: considering
+    categories: [alexithymia]
+    original_language: en
+    items: 20
+    score_range: "Three dimensions (DIF / DDF / EOT)"
+    authoritative_source:
+      - "Bagby, R. M., Taylor, G. J., & Parker, J. D. A. (1994). The twenty-item Toronto Alexithymia Scale. J Psychosom Res. (Volume/issue/DOI to be verified)"
+    validation_evidence:
+      - "Zhu, X., et al. (2007). Chinese version TAS-20 (college students and clinical patients, PMID: 17707259); Ling et al. (2016) adolescent TAS-20-C"
+    license: "Restricted — TAS-20 is a copyrighted work by Taylor/Bagby/Parker; research use requires permission from the copyright holders"
+    access_url: ""
+
+  # ----- Children and Adolescents (cross-depression/anxiety) -----
+  - id: rcads
+    abbr: RCADS
+    name:
+      zh-CN: 修订版儿童焦虑抑郁量表
+      en: Revised Children's Anxiety and Depression Scale
+    status: considering
+    categories: [anxiety, depression, child]
+    original_language: en
+    items: 47
+    score_range: "47 items (short form RCADS-25 has 25 items); 6 subscales"
+    authoritative_source:
+      - "Chorpita, B. F., Yim, L., Moffitt, C., Umemoto, L. A., & Francis, S. E. (2000). Assessment of symptoms of DSM-IV anxiety and depression in children: RCADS. Behaviour Research and Therapy, 38(8), 835–855."
+    validation_evidence:
+      - "Chinese reliability/validity validation (J Psychopathol Behav Assess 2021, DOI: 10.1007/s10862-021-09879-y, 1,001 Chinese students); RCADS-25 short form (Child Psychiatry Hum Dev 2025, Shenzhen)"
+    license: "Restricted (free for non-commercial use) — © Chorpita & Spence; UCLA Child FIRST distributes free for non-commercial use; commercial use and resale prohibited; adaptation/translation requires written permission from both Chorpita and Spence"
+    access_url: https://www.childfirst.ucla.edu/
+
+  - id: dsrsc
+    abbr: DSRSC
+    name:
+      zh-CN: 儿童抑郁障碍自评量表(Birleson)
+      en: Depression Self-Rating Scale for Children
+    status: considering
+    categories: [depression, child]
+    original_language: en
+    items: 18
+    score_range: "0–36 (≥15 suggests clinical significance)"
+    authoritative_source:
+      - "Birleson, P. (1981). The validity of depressive disorder in childhood and the development of a self-rating scale. J Child Psychol Psychiatry, 22, 73–88. (Clinical validation: Birleson et al. 1987, 28(1), 43–60)"
+    validation_evidence:
+      - "Su et al. (2003), Yin et al. (2012) mainland China validations (α≈0.73, threshold ≥15, sensitivity 0.86 / specificity 0.82); Hong Kong: Cheung/Shek et al."
+    license: "Free to use (with attribution) — original author states free use for clinical or research purposes with acknowledgment of source"
+    access_url: ""
+
+  - id: hads
+    abbr: HADS
+    name:
+      zh-CN: 医院焦虑抑郁量表
+      en: Hospital Anxiety and Depression Scale
+    status: considering
+    categories: [anxiety, depression]
+    original_language: en
+    items: 14
+    score_range: "Anxiety 0–21 / Depression 0–21"
+    authoritative_source:
+      - "Zigmond, A. S., & Snaith, R. P. (1983). The Hospital Anxiety and Depression Scale. Acta Psychiatr Scand, 67, 361–370."
+    validation_evidence:
+      - "To be verified (Chinese version exists)"
+    license: "Restricted / paid — © R. P. Snaith & A. S. Zigmond; commercially managed by GL Assessment (distributed outside UK by Mapi); requires license and may involve fees"
+    access_url: ""

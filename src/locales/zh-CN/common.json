@@ -1,0 +1,253 @@
+{
+  "app": { "title": "psych-guide 精神医学量表自测" },
+  "nav": { "library": "量表库", "history": "历史回顾", "data": "数据管理" },
+  "language": { "label": "语言" },
+  "theme": { "label": "主题", "light": "浅色", "dark": "深色" },
+  "a11y": {
+    "label": "无障碍",
+    "colorVision": {
+      "label": "色觉辅助调色板",
+      "hint": "蓝—橙色阶，色觉障碍下更易区分",
+      "standard": "标准",
+      "assist": "辅助"
+    },
+    "cues": {
+      "label": "结构性标记",
+      "hint": "为色卡添加非颜色的视觉标记",
+      "off": "关",
+      "on": "开"
+    }
+  },
+  "common": { "clear": "清除", "cancel": "取消", "details": "详情", "close": "关闭" },
+  "privacy": { "line": "你的测评数据只存在这台设备上，不会上传。" },
+  "welcome": {
+    "title": "欢迎使用 psych-guide",
+    "lede": "这是一款精神健康自评工具。选择一份量表并作答，即可获得初步筛查结果，并在本设备上记录变化趋势。",
+    "risk": "量表是筛查工具，不能替代专业诊断；如果感到持续困扰，和信任的人或医生聊聊会有帮助。",
+    "start": "开始"
+  },
+  "category": {
+    "depression": "抑郁",
+    "anxiety": "焦虑",
+    "stress": "压力",
+    "distress": "心理困扰",
+    "paranoia": "偏执",
+    "ptsd": "创伤后应激障碍",
+    "substance-use": "物质使用",
+    "somatic": "躯体症状",
+    "wellbeing": "幸福感",
+    "sleep": "睡眠",
+    "perinatal": "围产期",
+    "child": "儿童青少年",
+    "general-symptoms": "综合症状",
+    "adhd": "注意缺陷多动障碍 (ADHD)",
+    "bipolar": "双相障碍"
+  },
+  "disclaimer": {
+    "text": "和身边信任的人聊聊自己焦虑或抑郁的风险，这一点可能非常重要。医生或医护人员可以为你提供支持，帮助缓解相关症状。",
+    "urgentText": "如果你现在感觉不太好，不需要独自承受。和信任的人聊聊你的感受，或联系医生、心理咨询师——这往往比想象中更有帮助。主动寻求支持，就是在照顾自己。"
+  },
+  "dev": {
+    "notice": "Dev: 本站测试中。问卷收集、文献确认、翻译审校、版权核查结果待进一步优化。",
+    "contact": "联系以反馈问题或提供帮助："
+  },
+  "guide": {
+    "entry": {
+      "title": "不知道测哪个？",
+      "text": "从常见困扰出发，一步步找到合适的量表。"
+    },
+    "q1": "你最近比较在意哪方面？",
+    "questionFallback": "选一个最接近的。",
+    "scalesTitle": "适合你的量表",
+    "notDiagnosis": "量表用途为自测筛查工具，不能替代专业诊断。",
+    "back": "返回"
+  },
+  "library": {
+    "searchPlaceholder": "搜索量表名称、缩写或分类",
+    "all": "全部",
+    "items": "{{count}} 项",
+    "draftBadge": "作答中",
+    "emptyTitle": "没有匹配的量表",
+    "emptyHint": "试试更换关键词，或清除筛选。",
+    "restricted": {
+      "hads": {
+        "title": "关于 HADS（医院焦虑与抑郁量表）",
+        "text": "出于版权原因，本站无法收录该量表。HADS 的版权由原作者 A.S. Zigmond 与 R.P. Snaith 保留（1983、1992、1994），最初的量表条目于 1983 年发表在 Acta Psychiatrica Scandinavica（第 67 卷，361–370 页）；目前其作为测评工具的出版与发行权由英国 GL Assessment 持有。HADS 受国际版权法保护，涵盖所有语言版本，未经许可不得使用。"
+      },
+      "spin": {
+        "title": "关于 SPIN（社交恐惧量表）",
+        "text": "出于版权原因，本站无法收录该量表。社交恐惧量表（SPIN）及其精简版 mini-SPIN 的版权由作者 Jonathan Davidson 保留（1995、2008、2014/2015），由 CD-RISC 量表系列的同一版权方统一管理；最初的信效度研究发表于 2000 年《British Journal of Psychiatry》（第 176 卷，379–386 页）。未经版权方书面许可，不得以任何形式复制或传播 SPIN——这一限制涵盖原版与各语言译本。"
+      },
+      "dess": {
+        "title": "关于 DESS（停药相关体征与症状清单）",
+        "text": "出于版权原因，本站无法收录该量表。停药相关体征与症状清单（DESS）由 Rosenbaum、Fava 等人于 1998 年开发，最初发表于 Biological Psychiatry（第 44 卷，77–87 页）。该量表没有任何开放许可：论文文本版权归出版方 Elsevier，而量表工具本身的著作权通常归原作者一方，二者可分离。将其全文用于公开筛查须事先取得授权。"
+      },
+      "odq": {
+        "title": "关于 ODQ（牛津抑郁问卷）",
+        "text": "出于版权原因，本站无法收录该量表。牛津抑郁问卷（ODQ）由牛津大学的 Guy M. Goodwin 与 Jonathan Price 开发，原始文献为 Price 等（J Affect Disord, 2012, 140(1): 66–74）。其版权归 Oxford University Innovation Limited 所有（© 2011，保留所有权利），既非公有领域也非开放协议，各语言译本亦归其所有。任何使用均须经 OUI 申请并签署许可协议，数字化填写还须另行批准。"
+      }
+    }
+  },
+  "answer": {
+    "answered": "已答 {{count}}/{{total}}",
+    "remaining": "再完成 {{count}} 项就可以提交",
+    "prev": "上一题",
+    "next": "下一题",
+    "submit": "提交"
+  },
+  "result": {
+    "title": "结果",
+    "total": "总分",
+    "again": "再测一次",
+    "viewHistory": "查看历史",
+    "mdqParts": {
+      "title": "三部分作答",
+      "part1": "第一部分 · 症状数（界值 7）",
+      "part2": "第二部分 · 症状是否同时出现",
+      "part3": "第三部分 · 功能损害程度",
+      "met": "已满足",
+      "unmet": "未满足",
+      "hint": "完整阳性需三部分同时满足。中文研究建议以第一部分（症状数，界值 7）为主要筛查依据。"
+    }
+  },
+  "band": {
+    "score": "得分",
+    "myResult": "回到我的结果"
+  },
+  "norm": {
+    "caption": "灰色参考带为各人群第 25–75 百分位的典型范围，竖线为中位数。"
+  },
+  "trend": {
+    "midNote": "两次测评相差 ≥ {{mid}} 分才视为有意义的变化，更小的波动属于正常起伏。",
+    "improved": "有意义改善",
+    "worsened": "有意义加重"
+  },
+  "provenance": {
+    "authoritative": "权威版本",
+    "site": "本站翻译",
+    "viewDetails": "查看详情"
+  },
+  "scaleInfo": {
+    "title": "量表信息",
+    "name": "名称",
+    "metaKey": "条目 · 计分 · 时窗",
+    "metaValue": "{{items}} 题 · {{range}} 分 · {{window}}",
+    "metaValueNoWindow": "{{items}} 题 · {{range}} 分",
+    "source": "译本来源",
+    "origin": "出处",
+    "citation": "引用",
+    "itemsUnit": "题"
+  },
+  "intro": {
+    "scoringLabel": "计分",
+    "aboutLabel": "约",
+    "minutesUnit": "分钟",
+    "howToTitle": "如何作答",
+    "windowTraitBefore": "没有固定时间窗，请按",
+    "windowTraitHighlight": "你一贯的情况",
+    "windowTraitAfter": "作答",
+    "noWrongAnswer": "答案没有对错，凭第一感觉即可。",
+    "start": "开始作答",
+    "resumeContinue": "继续上一次作答（{{answered}}/{{total}}）",
+    "resumeRestart": "重新开始",
+    "window": {
+      "twoWeeks": "最近两周",
+      "oneWeek": "最近一周",
+      "severalDays": "最近几天",
+      "oneMonth": "最近一个月",
+      "fourWeeks": "最近四周",
+      "threeMonths": "最近三个月",
+      "sixMonths": "过去六个月",
+      "oneYear": "过去一年"
+    }
+  },
+  "history": {
+    "title": "历史回顾",
+    "trend": "得分趋势",
+    "empty": "还没有测评记录。",
+    "emptyHint": "完成一次测评后，这里会显示你的得分变化。",
+    "toLibrary": "去量表库",
+    "viewDetail": "查看 {{abbr}} {{date}} 的结果详情",
+    "delete": "删除",
+    "deleteConfirm": "确定要删除这条记录吗？",
+    "profile": {
+      "tab": "因子剖面",
+      "cutoff": "阳性界值",
+      "latestLabel": "{{date}}（最近）",
+      "previousLabel": "{{date}}（上一次）",
+      "normRef": "一般人群 25–75 分位",
+      "normCompare": "人群中位数 {{p50}}（25–75 分位 {{p25}}–{{p75}}）。",
+      "elevatedSummary": "{{total}} 个因子中 {{elevated}} 个偏高"
+    }
+  },
+  "backup": {
+    "reminderTitle": "备份你的结果",
+    "reminderText": "你有 {{count}} 条新的量表结果。可在本地保存一份副本。",
+    "exportNow": "立即导出",
+    "snooze": "暂不"
+  },
+  "data": {
+    "export": "导出 JSON",
+    "import": "导入 JSON",
+    "imported": "导入成功",
+    "importFailed": "导入未成功，请检查文件后重试",
+    "status": {
+      "title": "数据状态",
+      "viewDetails": "查看数据状态",
+      "chipGood": "已导出",
+      "chipNeeds": "建议导出",
+      "retentionLabel": "本地留存",
+      "retentionPersisted": "已保障",
+      "retentionUnpersisted": "未保障",
+      "retentionUnsupported": "浏览器不支持",
+      "retentionExp": "指浏览器是否承诺长期保留你的数据。浏览器不支持时，数据可能在存储紧张时被清理，定期导出最可靠。",
+      "lastExportLabel": "上次导出",
+      "neverExported": "从未导出",
+      "unexportedLabel": "未导出条目",
+      "unexportedExp": "这些记录还没有被导出过，导出一份就能在换设备或清理浏览器后恢复。"
+    },
+    "ai": {
+      "title": "让 AI 帮你读懂测评结果",
+      "body": "把你的测评历史整理成文件，发给 AI 助手解读——帮你看懂这些数字背后的意思。",
+      "privacy": "文件由你分享给第三方 AI，数据将在此过程中离开本机。AI 不能替代专业诊断，解读结果仅供参考。",
+      "share": "分享给 AI",
+      "download": "下载文件",
+      "emptyHint": "完成一次测评后，这里就能用了。",
+      "statusShared": "文件已分享，去 AI app 里开始提问吧。",
+      "statusDownloaded": "文件已下载，在 AI app 里上传这个文件即可。",
+      "howTitle": "怎么用？",
+      "how1": "点上方按钮，生成文件并分享。",
+      "how2": "在分享菜单里选一个 AI app。",
+      "how3": "在 AI 对话里上传这个文件，里面已写好说明，发送即可。",
+      "how4": "分享菜单里没有你的 AI？选「下载」，然后到 app 里手动上传。",
+      "consentTitle": "分享数据前，先了解一下",
+      "consentBody": "psych-guide 默认把你的数据留在这台设备上。点击继续后，你的测评历史将被整理成文件，由你分享给第三方 AI——数据会在此过程中离开本机。文件仅含量表名称、得分和分段说明，不包含逐题作答。",
+      "consentConfirm": "我了解，继续"
+    }
+  },
+  "report": {
+    "title": "导出报告",
+    "preview": "报告预览",
+    "back": "返回结果",
+    "contents": "报告内容",
+    "items": "作答明细",
+    "trend": "历史趋势",
+    "print": "保存 PDF 文件",
+    "saveImage": "保存为图片",
+    "imagePreparing": "准备中，请再点一次",
+    "imageError": "导出失败，点此重试",
+    "completedAt": "完成于 {{date}}",
+    "disclaimer": "本报告为自测筛查结果，不能替代专业诊断。",
+    "footerBrand": "由 psych-guide 生成",
+    "open": "导出报告"
+  },
+  "update": {
+    "available": "新版本可用",
+    "refresh": "刷新",
+    "later": "稍后"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "hint": "你访问的页面找不到了。"
+  }
+}

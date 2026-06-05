@@ -1,0 +1,2027 @@
+/* psych-guide — NEW modules (band scale, provenance, intro page, history meaning, guide callout)
+   Built on the "Calm Clinic" design system. All classes prefixed to avoid
+   collisions with kit.css. Tokens come from tokens.css. */
+
+/* ============================================================ shared frame */
+.ngframe {
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  height: 100%;
+  overflow: hidden;
+}
+.ngpad {
+  padding: 22px;
+}
+.ngpad-lg {
+  padding: 28px;
+}
+.ng-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.ng-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+.ng-h {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  color: var(--fg-1);
+  margin: 0;
+}
+.ng-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.ng-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.ng-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ng-abbr {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--accent-on-soft);
+  background: var(--accent-soft);
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+}
+
+/* ============================================================ BAND SCALE */
+.bs-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.bs-dim {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--fg-1);
+}
+.bs-now {
+  font-size: var(--fs-sm);
+  color: var(--fg-3);
+}
+.bs-now b {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--fg-2);
+  font-weight: 600;
+}
+
+/* segmented track */
+.bs-track {
+  display: flex;
+  gap: 5px;
+  height: 28px;
+  margin-top: 8px;
+}
+.bs-seg {
+  flex: 1;
+  border: 0;
+  padding: 0;
+  height: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--seg-soft);
+  position: relative;
+  touch-action: manipulation;
+  transition:
+    box-shadow var(--dur-1) var(--ease),
+    filter var(--dur-1) var(--ease),
+    background var(--dur-2) var(--ease);
+}
+.bs-seg:hover {
+  filter: brightness(0.97);
+}
+.bs-seg.is-result {
+  background: var(--seg-solid);
+  animation: bsFill var(--dur-3) var(--ease) both;
+}
+.bs-seg.is-active:not(.is-result) {
+  background: color-mix(in srgb, var(--seg-solid) 30%, var(--seg-soft));
+}
+@keyframes bsFill {
+  from {
+    filter: saturate(0.4);
+    opacity: 0.5;
+  }
+  to {
+    filter: none;
+    opacity: 1;
+  }
+}
+.bs-ranges {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+.bs-range {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.bs-range.on {
+  color: var(--fg-1);
+  font-weight: 700;
+}
+/* verdict (binary) dimension: band labels are category names (negative/positive),
+   not numeric ranges — use body font at a slightly larger size, no monospace/tabular-nums. */
+.bs-range--cat {
+  font-family: var(--font-sans);
+  font-variant-numeric: normal;
+  font-size: var(--fs-sm);
+}
+
+/* description panel under the bar — neutral surface, colored soft pill inside.
+   Severity label (left) and meaning text (right) share one row for denser layout;
+   on narrow screens (text squeezed below flex-basis) they auto-stack vertically. */
+.bs-desc {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+  border: 1px solid var(--border-1);
+  animation: fadeUp var(--dur-2) var(--ease) both;
+  display: flex;
+  align-items: baseline;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+/* Severity label column (non-stretching): pill on top, optional "back to my result"
+   button as a small note below. Score range is not repeated here —
+   the .bs-ranges row under the track already shows and highlights the current band. */
+.bs-desc-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-bottom: 0;
+  flex: 0 0 auto;
+}
+.bs-desc-lab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--seg-on);
+  background: var(--seg-soft);
+  padding: 3px 11px 3px 9px;
+  border-radius: var(--r-full);
+}
+.bs-desc-lab .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--seg-solid);
+  flex: none;
+}
+/* Description fills the right column; below 14rem it wraps to the next line. */
+.bs-desc p {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+.bs-reset {
+  margin: 1px 0 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-on-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: var(--r-sm);
+}
+.bs-reset:hover {
+  background: var(--accent-soft);
+}
+
+/* Structural cues (<html data-cues="on">, useVisualCues): non-color indicator for
+   the "my result" band — outline ring + in-band checkmark. The marker node is always
+   rendered (BandScale places .bs-mark inside the result band); visibility is CSS-only,
+   the component is unaware of the toggle. */
+.bs-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--bg-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-2) var(--ease);
+}
+.bs-mark .icon {
+  line-height: 0;
+}
+[data-cues="on"] .bs-seg.is-result {
+  box-shadow:
+    0 0 0 2px var(--bg-2),
+    0 0 0 4px var(--seg-on);
+}
+[data-cues="on"] .bs-seg.is-result .bs-mark {
+  opacity: 1;
+}
+
+/* ============================================================ GRADIENT SCALE */
+/* GradientScale: result color bar for non-banded scales (percentile, T-score, etc.).
+   Track matches the banded bar in size and radius (28px tall, 6px radius), but is a
+   single continuous gradient; stop = 30% solid mixed into soft (matching .bs-seg.is-active
+   blend), calm (left) → concern (right); only the thumb carries the interpolated solid
+   color for its position. Thumb/desc-panel colors are injected by the component via
+   --seg-* variables (sevMixVars). */
+.gs-track {
+  position: relative;
+  height: 28px;
+  margin-top: 8px;
+  border-radius: 6px;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--sev-0) 30%, var(--sev-0-soft)) 0%,
+    color-mix(in srgb, var(--sev-1) 30%, var(--sev-1-soft)) 20%,
+    color-mix(in srgb, var(--sev-2) 30%, var(--sev-2-soft)) 40%,
+    color-mix(in srgb, var(--sev-3) 30%, var(--sev-3-soft)) 60%,
+    color-mix(in srgb, var(--sev-4) 30%, var(--sev-4-soft)) 80%,
+    color-mix(in srgb, var(--sev-5) 30%, var(--sev-5-soft)) 100%
+  );
+}
+.gs-thumb {
+  position: absolute;
+  top: -3px;
+  width: 4px;
+  height: 34px;
+  /* Position supplied by the component via --gs-pos (0..1); center clamped to
+     [2px, 100%-2px] so the 4px bar always stays fully within the track even at
+     extreme scores, without overflow clipping (centered via translateX(-50%)). */
+  left: clamp(2px, calc(var(--gs-pos, 0) * 100%), calc(100% - 2px));
+  transform: translateX(-50%);
+  border-radius: var(--r-full);
+  background: var(--seg-solid);
+  /* Thumb bar floating above the gradient: soft shadow conveys elevation instead
+     of a paper-color outline ring — the ring would cut two pale gaps into the
+     colorful track (especially visible in light mode / exports, reading as breaks). */
+  box-shadow: var(--shadow-2);
+  animation: gsThumb var(--dur-3) var(--ease) both;
+}
+@keyframes gsThumb {
+  from {
+    left: 0;
+    opacity: 0.4;
+  }
+}
+.gs-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--fg-3);
+}
+
+/* Norm reference bands (refBands): 25–75th-percentile range + median tick per
+   reference group, aligned vertically with the gradient track and sharing its width.
+   Neutral colors (--fg family) — context reference only, not competing with severity.
+   Each group = range bar (rail) + text caption (cap, anchored to one side of the band). */
+.gs-refs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+.gs-ref {
+  position: relative;
+  height: 32px;
+}
+.gs-ref-rail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+}
+.gs-ref-band {
+  position: absolute;
+  top: 2px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--fg-3) 26%, transparent);
+}
+.gs-ref-mid {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: var(--r-full);
+  background: var(--fg-2);
+}
+.gs-ref-cap {
+  position: absolute;
+  top: 14px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--fg-3);
+}
+.gs-ref-name {
+  font-weight: var(--fw-semibold);
+  color: var(--fg-2);
+}
+.gs-ref-vals {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+}
+.gs-ref-note {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: var(--lh-normal);
+  color: var(--fg-3);
+}
+
+/* multi-dim stack */
+.bs-multi {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* Multi-dim compact summary: one severity chip per dimension (reusing .h-chip),
+   color-matched to each panel below for quick scan and cross-dim comparison.
+   Chips wrap freely — no hard-coded width, no truncation. */
+.result-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* ============================================================ PROVENANCE */
+.prov {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px 5px 9px;
+  border-radius: var(--r-full);
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  background: var(--prov-soft);
+  color: var(--prov-on);
+  border-color: color-mix(in srgb, var(--prov-solid) 26%, transparent);
+  transition:
+    background var(--dur-1),
+    border-color var(--dur-1);
+}
+.prov:hover {
+  border-color: color-mix(in srgb, var(--prov-solid) 50%, transparent);
+}
+.prov :where(.icon) svg {
+  width: 14px;
+  height: 14px;
+  color: var(--prov-solid);
+}
+.prov-i {
+  display: inline-flex;
+  opacity: 0.65;
+}
+.prov-i svg {
+  width: 13px;
+  height: 13px;
+}
+/* tier color roles (set inline via --prov-*) */
+
+/* trust meter (option B) */
+.provm {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  border: 1px solid var(--border-1);
+  background: var(--bg-2);
+  border-radius: var(--r-full);
+  padding: 6px 12px 6px 10px;
+}
+.provm:hover {
+  border-color: var(--border-2);
+}
+.provm .icon svg {
+  width: 15px;
+  height: 15px;
+  color: var(--prov-solid);
+}
+.provm-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.provm-k {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.provm-meter {
+  display: flex;
+  gap: 3px;
+  margin-top: 3px;
+}
+.provm-pip {
+  width: 14px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--border-2);
+}
+.provm-pip.on {
+  background: var(--prov-solid);
+}
+
+/* ============================================================ INFO DETAIL (popover / sheet) */
+.info-pop {
+  position: relative;
+}
+.ipop {
+  position: absolute;
+  z-index: 40;
+  width: 300px;
+  max-width: 86vw;
+  /* Frosted glass matching the top bar: semi-transparent panel background + backdrop-filter */
+  background: color-mix(in srgb, var(--bg-2) 86%, transparent);
+  backdrop-filter: var(--frost-filter);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-3);
+  padding: 16px;
+  animation: fadeUp var(--dur-2) var(--ease) both;
+}
+.ipop.ipop--wide {
+  width: 420px;
+}
+.ipop-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  /* Arrow shares the frosted-glass effect to avoid a solid triangle clashing with the translucent body */
+  background: color-mix(in srgb, var(--bg-2) 86%, transparent);
+  backdrop-filter: var(--frost-filter);
+  border-left: 1px solid var(--border-1);
+  border-top: 1px solid var(--border-1);
+  transform: rotate(45deg);
+}
+.idet-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.idet-title {
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.idet-x {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--fg-3);
+  display: flex;
+  padding: 4px;
+  border-radius: var(--r-sm);
+}
+.idet-x:hover {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+.idet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.idet-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.idet-k {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.idet-v {
+  font-size: 13.5px;
+  color: var(--fg-1);
+  line-height: 1.5;
+}
+.idet-name {
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--fg-1);
+  line-height: 1.35;
+}
+.idet-num {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 14px;
+  color: var(--fg-1);
+  line-height: 1.5;
+}
+.idet-kindrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.idet-cite {
+  font-size: 12.5px;
+  color: var(--fg-2);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  white-space: pre-line;
+}
+.idet-cite-ol {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* bottom sheet (mobile) */
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  /* Pure scrim: darkens the background without blur — frosting only happens in the
+     area the sheet covers (see .sheet backdrop-filter). The scrim must not have
+     opacity < 1, otherwise it becomes the sheet's backdrop boundary and the sheet's
+     frosted effect can no longer sample the page beneath. */
+  background: var(--overlay);
+  z-index: 50;
+  animation: scrimIn var(--dur-2) var(--ease) both;
+  display: flex;
+  align-items: flex-end;
+}
+.sheet-scrim.is-fixed {
+  position: fixed;
+  z-index: 200;
+}
+/* full-area backdrop button (closes the sheet) sits beneath the sheet itself */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+.sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  /* Mobile drawer: frosted glass consistent with desktop popovers / top bar */
+  background: color-mix(in srgb, var(--bg-2) 86%, transparent);
+  backdrop-filter: var(--frost-filter);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  border-top: 1px solid var(--border-1);
+  box-shadow: var(--shadow-3);
+  padding: 8px 20px 24px;
+  animation: sheetUp var(--dur-3) var(--ease) both;
+}
+.sheet-grip {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--border-3);
+  margin: 8px auto 16px;
+}
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+/* Scrim fade-in via background-color, not opacity: keeps element opacity:1
+   so the sheet's backdrop-filter is not isolated. */
+@keyframes scrimIn {
+  from {
+    background-color: transparent;
+  }
+}
+
+/* ============================================================ SCALE INTRO PAGE */
+.intro {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.intro-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--fg-2);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 0;
+  margin-bottom: 20px;
+}
+.intro-back:hover {
+  color: var(--fg-1);
+}
+.intro-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.intro-head .ng-abbr {
+  align-self: center;
+}
+.intro-name {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  margin: 0;
+  line-height: 1.25;
+}
+.intro-cats {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 20px;
+}
+/* Secondary description: size and muted color consistently signal "secondary",
+   keeping the howto card as the sole focal point (previously 18px + muted caused
+   an inverted hierarchy where the largest text had the lowest contrast). */
+.intro-desc {
+  font-size: var(--fs-base);
+  color: var(--fg-2);
+  line-height: var(--lh-normal);
+  margin: 0 0 20px;
+}
+.intro-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.intro-meta .m {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--fg-2);
+  line-height: 1;
+}
+.intro-meta .m .icon {
+  line-height: 0;
+}
+.intro-meta .m .icon svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  color: var(--fg-3);
+}
+.intro-meta .m b {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 600;
+  color: var(--fg-1);
+  line-height: 1;
+}
+
+/* how-to-answer guidance card — the focal point */
+.howto {
+  display: flex;
+  gap: 13px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--accent-softer);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  margin-bottom: 20px;
+}
+.howto-ic {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+}
+.howto-ic svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+.howto-body {
+  flex: 1;
+  min-width: 0;
+}
+.howto-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-on-soft);
+  margin-bottom: 6px;
+}
+.howto-text {
+  font-size: var(--fs-base);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+  margin: 0;
+  text-wrap: pretty;
+}
+/* the time-window emphasis */
+.howto-when {
+  font-weight: 700;
+  color: var(--accent-on-soft);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  padding: 1px 6px;
+  border-radius: var(--r-sm);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.howto-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+.howto-foot .icon svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+.intro-srcrow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.intro-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.intro-actions .btn {
+  flex: 1;
+  min-width: 150px;
+}
+/* When a draft exists: "continue" / "restart" stack vertically, each full-width */
+.intro-actions--stack {
+  flex-direction: column;
+}
+.intro-actions--stack .btn {
+  flex: none;
+  width: 100%;
+}
+
+/* ============================================================ HISTORY MEANING */
+/* History row layout: delete button is absolutely positioned at the card's top-right,
+   out of flow — content inside .h-main that wraps can therefore fill the full row
+   width (including directly below the button). Only elements that share a line with
+   the button use margin-right to reserve space (34px + 14px gap = 48px). */
+.h-row {
+  position: relative;
+  padding: 14px 16px;
+  transition:
+    box-shadow var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease);
+}
+/* Delete button: absolutely positioned in the card's top-right padding area;
+   DOM order keeps "link first, delete last". */
+.h-row .tl-del {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+}
+/* Export-report button: top-right corner, one button-width to the left of the delete
+   button (34px), so they sit side-by-side without overlapping. It also carries .tl-del
+   to reuse its size/interaction/hover (kit.css) and positioning baseline (.h-row .tl-del);
+   only the horizontal offset is overridden here to place it left of the delete button. */
+.h-row .tl-export {
+  right: 54px;
+}
+/* Main area: the full row (minus delete button) is a link to that entry's result.
+   Content is left-aligned: a single chip follows the arrow on the same line; if it
+   doesn't fit it wraps to its own line, still left-aligned. */
+.h-main {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--r-md);
+}
+.h-row:has(.h-main:hover) {
+  box-shadow: var(--shadow-2);
+  border-color: var(--border-2);
+}
+.h-main:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.h-chevron {
+  color: var(--fg-3);
+  flex: none;
+  display: inline-flex;
+  margin-left: -4px;
+}
+.h-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  /* Same height as the delete button (.tl-del, 34px) so it aligns vertically
+     with the first row (abbr / date). */
+  min-height: 34px;
+}
+.h-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+/* Dimension chips: margin-right reserves space for the top-right delete button —
+   ensures chips don't slide under the button when they share a line with the title;
+   after wrapping the margin falls into trailing whitespace and is invisible. */
+.h-dims {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  /* Reserve space for the two top-right buttons (export + delete) */
+  margin-right: 88px;
+}
+.h-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px 5px 10px;
+  border-radius: var(--r-full);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--seg-soft);
+  color: var(--seg-on);
+}
+.h-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--seg-solid);
+  flex: none;
+}
+.h-chip .h-dimname {
+  opacity: 0.85;
+  font-weight: 600;
+}
+.h-chip .h-score {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  background: var(--bg-2);
+  color: var(--seg-on);
+  padding: 1px 8px;
+  border-radius: var(--r-full);
+  font-weight: 700;
+}
+/* Multi-result scales (2+ chips, .h-main--stack): title row takes the first line
+   alone; chips all sit below, left-aligned, multiple per row, spanning the full
+   width (including directly below the delete button). */
+.h-main--stack .h-left {
+  /* Fill the first row (pushing chips to the next line); margin prevents overlap
+     with the delete button on extremely narrow screens. */
+  flex: 1 1 auto;
+  margin-right: 48px;
+}
+.h-main--stack .h-dims {
+  /* Owns a full row — always below the title line, spanning full width */
+  flex: 1 1 100%;
+  margin-right: 0;
+}
+
+/* richer row: mini band position */
+.h-mini {
+  display: flex;
+  gap: 2px;
+  height: 7px;
+  width: 116px;
+}
+.h-mini-seg {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--seg-soft);
+}
+.h-mini-seg.on {
+  background: var(--seg-solid);
+}
+.h2-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  flex-wrap: wrap;
+}
+.h2-meaning {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-left: auto;
+  min-width: 150px;
+}
+.h2-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.h2-lab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--seg-on);
+}
+.h2-lab .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--seg-solid);
+}
+.h2-score {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-2);
+  margin-left: auto;
+}
+
+/* Trend chart — viewBox width = container's actual width (1 SVG unit = 1 CSS px),
+   so font sizes and stroke widths below are the real rendered sizes and won't scale with the container. */
+.trend-box {
+  width: 100%;
+}
+.trend2 text {
+  font-family: var(--font-sans);
+}
+.trend2 .ptlabel {
+  fill: var(--fg-1);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.trend2 .zlabel {
+  /* Font size must match TREND_LABEL_FONT in trendLayout.ts (width estimation depends on it) */
+  font-size: 11px;
+  font-weight: 600;
+}
+.trend2 .xtick {
+  fill: var(--fg-3);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.trend2 .axis {
+  stroke: var(--border-2);
+  stroke-width: 1;
+}
+.trend2 .zgrid {
+  stroke: var(--border-2);
+  stroke-width: 1;
+}
+.trend2 .trend-line {
+  stroke: var(--accent);
+  /* Calm stroke width consistent with Lucide icon strokes of 1.9–2px */
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+/* MID (minimal important difference) annotation: signed delta at the midpoint
+   between adjacent assessments where |Δ| ≥ mid. Fill is set inline by the component
+   (improvement --positive / worsening --caution); this rule only governs the glyph. */
+.trend2 .trend-mid {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* Structural cues (<html data-cues="on">): text label for the MID delta meaning
+   ("meaningful improvement / worsening"), so improvement vs. worsening is not
+   distinguished by color + arrow alone. Node is always rendered; visibility is CSS-only. */
+.trend2 .trend-mid-label {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease);
+  paint-order: stroke;
+  stroke: var(--bg-2);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+[data-cues="on"] .trend2 .trend-mid-label {
+  opacity: 1;
+}
+.trend-mid-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: var(--lh-normal);
+  color: var(--fg-3);
+}
+
+/* ===================================================== FACTOR PROFILE CHART
+   SCL-90 factor profile chart: all factors share a y-axis and are spread along x,
+   with two overlaid profile lines ("latest" + "previous").
+   Same paradigm as .trend2: viewBox width = container width, so sizes are real rendered sizes. */
+.profile-box {
+  width: 100%;
+}
+.profile2 text {
+  font-family: var(--font-sans);
+}
+.profile2 .ytick {
+  fill: var(--fg-3);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.profile2 .xcode {
+  fill: var(--fg-2);
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.profile2 .ptlabel {
+  fill: var(--fg-1);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.profile2 .axis {
+  stroke: var(--border-2);
+  stroke-width: 1;
+}
+.profile2 .grid {
+  stroke: var(--border-1);
+  stroke-width: 1;
+}
+.profile2 .cutoff-line {
+  stroke: var(--fg-2);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+.profile2 .cutoff-lab {
+  fill: var(--fg-2);
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+}
+/* Norm reference: neutral gray, not competing with the severity ramp */
+.profile2 .norm-band {
+  stroke: var(--fg-3);
+  stroke-width: 7;
+  opacity: 0.28;
+  stroke-linecap: round;
+}
+.profile2 .norm-mid {
+  stroke: var(--fg-2);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+.profile2 .rec-line {
+  stroke: var(--accent);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.profile2 .rec-line.latest {
+  stroke-width: 2.5;
+}
+.profile2 .rec-line.prev {
+  stroke-width: 1.5;
+  opacity: 0.4;
+}
+.profile2 .col-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.profile2 .col-hit:hover {
+  fill: var(--accent-soft);
+  opacity: 0.45;
+}
+.profile2 .col-hit.on {
+  fill: var(--accent-soft);
+  opacity: 0.35;
+}
+
+.profile-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-top: 10px;
+}
+.pl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--fg-2);
+}
+.pl-line {
+  width: 18px;
+  height: 0;
+  border-top: 2.5px solid var(--accent);
+  border-radius: 2px;
+}
+.pl-line.prev {
+  border-top-width: 1.5px;
+  opacity: 0.4;
+}
+.pl-norm {
+  width: 14px;
+  height: 9px;
+  background: var(--fg-3);
+  opacity: 0.28;
+  border-radius: 3px;
+}
+.pl-d {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================ GUIDE / CALLOUT */
+.cal {
+  display: flex;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: var(--r-lg);
+  background: var(--cal-soft);
+  border: 1px solid color-mix(in srgb, var(--cal-solid) 24%, transparent);
+  position: relative;
+}
+.cal-ic {
+  flex: none;
+}
+.cal-ic svg {
+  width: 19px;
+  height: 19px;
+  color: var(--cal-solid);
+}
+.cal-body {
+  flex: 1;
+  min-width: 0;
+}
+.cal-title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--fg-1);
+  margin: 0 0 3px;
+}
+.cal-text {
+  font-size: 13.5px;
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+  margin: 0;
+  text-wrap: pretty;
+}
+.cal-x {
+  flex: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--fg-3);
+  display: flex;
+  padding: 3px;
+  border-radius: var(--r-sm);
+  margin: -2px -3px 0 0;
+  height: fit-content;
+}
+.cal-x:hover {
+  background: color-mix(in srgb, var(--cal-solid) 12%, transparent);
+  color: var(--fg-1);
+}
+.cal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 11px;
+  flex-wrap: wrap;
+}
+.cal-btn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  border: 1px solid transparent;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cal-btn--primary {
+  background: var(--cal-solid);
+  color: var(--fg-on-accent);
+}
+.cal-btn--ghost {
+  background: transparent;
+  color: var(--fg-2);
+}
+.cal-btn--ghost:hover {
+  background: color-mix(in srgb, var(--cal-solid) 10%, transparent);
+  color: var(--fg-1);
+}
+
+/* first-visit intro card (bigger) — clean DS card, no colored strip */
+.cal.cal--card {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+}
+.cal--card .cal-inner {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+}
+.cal--card .cal-ic {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  background: var(--cal-soft);
+  flex: none;
+}
+.cal--card .cal-ic svg {
+  width: 22px;
+  height: 22px;
+  color: var(--cal-solid);
+}
+.cal--card .cal-title {
+  font-size: var(--fs-base);
+}
+.cal--card .cal-text {
+  font-size: var(--fs-sm);
+}
+
+/* empty-state guide */
+.cal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 44px 24px;
+}
+.cal-empty .cal-empty-ic {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-lg);
+  display: grid;
+  place-items: center;
+  background: var(--cal-soft);
+}
+.cal-empty .cal-empty-ic svg {
+  width: 26px;
+  height: 26px;
+  color: var(--cal-solid);
+}
+.cal-empty-title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.cal-empty-text {
+  font-size: var(--fs-sm);
+  color: var(--fg-2);
+  max-width: 38ch;
+  line-height: var(--lh-normal);
+}
+
+/* coachmark bubble — dark ink for readable body text; dots + button use the
+   design system's light green so they don't read as harsh white-on-dark. */
+.coach {
+  position: relative;
+  max-width: 280px;
+  padding: 13px 15px;
+  border-radius: var(--r-lg);
+  background: var(--fg-1);
+  color: var(--bg-2);
+  box-shadow: var(--shadow-2);
+}
+.coach-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--bg-2);
+}
+.coach-text {
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--bg-2);
+  opacity: 0.95;
+}
+.coach::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 28px;
+  border: 7px solid transparent;
+  border-bottom-color: var(--fg-1);
+}
+.coach-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  gap: 10px;
+}
+.coach-dots {
+  display: flex;
+  gap: 5px;
+}
+.coach-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sev-0-soft);
+  opacity: 0.35;
+}
+.coach-dots i.on {
+  background: var(--sev-0);
+  opacity: 1;
+}
+.coach-next {
+  border: 0;
+  background: var(--sev-0-soft);
+  color: var(--fg-1);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: var(--r-full);
+  cursor: pointer;
+}
+.coach-next:hover {
+  background: var(--positive-soft);
+}
+
+/* MDQ three-part response read-only detail block (result page, verdict-scale only):
+   neutral presentation, no severity ramp. Each row = part name (left) + response value
+   and whether criterion is met (right); auto-stacks vertically on narrow screens. */
+.mdq-parts-title {
+  margin: 0 0 12px;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--fg-1);
+}
+.mdq-parts-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mdq-part {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+  border: 1px solid var(--border-1);
+}
+.mdq-part-label {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+.mdq-part-value {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--fg-1);
+}
+.mdq-part-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  color: var(--fg-3);
+}
+.mdq-part[data-met="true"] .mdq-part-mark {
+  color: var(--privacy);
+}
+.mdq-parts-hint {
+  margin: 12px 0 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+
+/* ============================================================ A11Y MENU
+   Accessibility menu (Header): one trigger button + dropdown popover containing
+   two independent toggle sections — "color-vision assist palette" and "structural cues".
+   Popover reuses the .ipop frame: desktop = nearby absolute popover relative to button;
+   mobile = Portal to body, full-width panel (.a11y-pop--mobile, fixed + equal side margins,
+   top set by the component at the bottom edge of the top bar). */
+.a11y-btn {
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--r-full);
+  background: var(--bg-3);
+  color: var(--fg-2);
+  transition:
+    background var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+.a11y-btn:hover {
+  color: var(--fg-1);
+}
+.a11y-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent-on-soft);
+}
+.a11y-pop {
+  width: 330px;
+}
+/* Mobile: Portal-to-body full-width panel. Equal left/right margins fill the screen
+   width — naturally centered, never overflows. Overrides desktop absolute (.ipop) /
+   width:330 / max-width:86vw. top is set by the component (bottom of the top bar). */
+.a11y-pop--mobile {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  width: auto;
+  max-width: none;
+}
+.a11y-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-1);
+  margin-bottom: 4px;
+}
+.a11y-rows {
+  display: flex;
+  flex-direction: column;
+}
+.a11y-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+}
+.a11y-row + .a11y-row {
+  border-top: 1px solid var(--border-1);
+}
+.a11y-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.a11y-sub {
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: var(--lh-snug);
+  color: var(--fg-3);
+}
+
+/* ============================================================ MODAL CONFIRM (mobile)
+   Destructive confirmation on mobile: uses the **same positioning logic** as the
+   A11yMenu mobile panel — Portal to body, full-width (equal side margins), top anchored
+   by JS at the bottom edge of the top bar (see ConfirmDialog), sharing the .ipop
+   frosted-glass template. Difference is modality: this adds a full-screen scrim
+   (.pop-scrim) + focus trap / scroll lock (in the component); A11y is non-modal.
+   Typography follows the A11y panel style (small bold heading + compact body + hairline
+   divider); on desktop it still uses a native <dialog>. */
+
+/* Full-screen scrim: darkens the background (modal) + entire area acts as a dismiss button. */
+.pop-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  background: var(--overlay);
+  animation: scrimIn var(--dur-2) var(--ease) both;
+}
+/* Panel: reuses .ipop frosted appearance; positioning matches the A11y mobile panel —
+   fixed full-width, 12px equal side margins, top set by the component at the top-bar
+   bottom edge (overrides .ipop's absolute / 300px width / 86vw). */
+.pop-confirm {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  width: auto;
+  max-width: none;
+  z-index: 201;
+  padding: 16px 18px 18px;
+}
+/* Header: small bold title + quiet amber (caution) icon chip (following A11y's
+   compact heading style). No red/clay: this product's "severity ≠ alarm red";
+   destructiveness is communicated via icon + copy + amber "attention" color, not alerts. */
+.pop-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pop-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: var(--r-full);
+  background: var(--caution-soft);
+  color: var(
+    --caution
+  ); /* icon = non-text graphic, 3:1 threshold sufficient (light mode ≈ 3.4:1, passes) */
+}
+.pop-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fg-1);
+}
+.pop-msg {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+/* Action area: hairline divider (echoing A11y row dividers) + two equal-width buttons (44px touch target). */
+.pop-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-1);
+}
+.pop-act {
+  flex: 1 1 0;
+  min-height: var(--tap);
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    filter var(--dur-1) var(--ease);
+}
+.pop-act:active {
+  transform: scale(0.98);
+}
+/* Cancel = clean outlined secondary button (transparent bg + neutral border),
+   no longer using the stuffy bg-3 solid fill. */
+.pop-act--cancel {
+  background: transparent;
+  color: var(--fg-1);
+  border-color: var(--border-2);
+}
+.pop-act--cancel:hover {
+  background: var(--bg-3);
+  border-color: var(--border-3);
+}
+/* Confirm (destructive) = low-saturation amber solid fill in the same hue (not red, not alarming).
+   Light: caution mixed with bg → desaturated "warm amber"; dark: caution mixed with deep bg → dimmed.
+   Text uses the amber hue (caution ↔ fg-1 mix) rather than pure white/black, intentionally
+   reducing contrast to read as calm; contrast still ≥ 4.5:1 in both themes (WCAG AA body text).
+   Faint amber border marks "this is the delete button". */
+.pop-act--confirm {
+  background: color-mix(in srgb, var(--caution) 50%, var(--bg-2));
+  /* Text darkened to maintain AA: desaturated bg stays, only text color deepens (light ≥4.5:1). */
+  color: color-mix(in srgb, var(--caution) 40%, var(--fg-1));
+  border-color: color-mix(in srgb, var(--caution) 30%, transparent);
+}
+[data-theme="dark"] .pop-act--confirm {
+  background: color-mix(in srgb, var(--caution) 30%, var(--bg-2));
+  color: color-mix(in srgb, var(--caution) 72%, var(--fg-1));
+}
+.pop-act--confirm:hover {
+  filter: brightness(0.97);
+}
+
+/* ============================================================ WELCOME DIALOG
+   Lightweight first-visit welcome dialog. Shell reuses the two existing mechanisms
+   (desktop native <dialog> / mobile Portal frosted panel, see ModalShell); content
+   is identical in both, so padding is delegated to .welcome-card and the shell only
+   handles the outer frame / positioning. Tone: privacy row uses --privacy (slate-teal,
+   reserved for "data stays on this device"); risk row is neutral, no warning colors. */
+
+/* Desktop: native <dialog> outer frame (matching .confirm-dialog card style);
+   content padding delegated to .welcome-card. */
+.welcome-dialog {
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+  color: var(--fg-1);
+  box-shadow: var(--shadow-3);
+  padding: 0;
+  max-width: 400px;
+  width: calc(100% - 32px);
+}
+.welcome-dialog::backdrop {
+  background: var(--overlay);
+}
+/* Mobile: reuses .ipop frosted popover; positioning matches .pop-confirm (fixed full-width,
+   12px side margins, anchored at top-bar bottom edge). Overrides .ipop's narrow width /
+   built-in padding; padding is provided uniformly by .welcome-card. */
+.welcome-pop {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  width: auto;
+  max-width: none;
+  z-index: 201;
+  padding: 0;
+}
+
+.welcome-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 22px 22px;
+}
+
+/* Close X: top-right corner, quiet neutral icon button. */
+.welcome-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition:
+    background var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+.welcome-x:hover {
+  background: var(--bg-3);
+  color: var(--fg-2);
+}
+
+/* Brand mark: accent-colored, follows the theme. */
+.welcome-mark {
+  display: inline-flex;
+  color: var(--accent);
+}
+.welcome-mark svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.welcome-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 14px 0 0;
+  color: var(--fg-1);
+}
+.welcome-lede {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  margin: 8px 0 0;
+}
+
+/* Privacy row / risk row: small icon + text panels, one per row. */
+.welcome-rows {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.welcome-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+}
+.welcome-row--privacy {
+  background: var(--privacy-soft);
+}
+.welcome-row-ic {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-full);
+}
+.welcome-row--privacy .welcome-row-ic {
+  background: color-mix(in srgb, var(--privacy) 16%, transparent);
+  color: var(--privacy);
+}
+.welcome-row--risk .welcome-row-ic {
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  color: var(--fg-3);
+}
+.welcome-row-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--fg-2);
+  padding-top: 5px;
+}
+
+.welcome-actions {
+  margin-top: 20px;
+  width: 100%;
+}
+.welcome-start {
+  width: 100%;
+  min-height: var(--tap);
+}
+
+/* Backup reminder now uses the design system's Callout component (inline + privacy tone) —
+   structure/style in the .cal / .cal-btn section; no dedicated rules needed here. */
+
+/* Data page "data status" badge + detail (reusing .prov badge and .ipop/.sheet/.idet-* frames). */
+/* Solid dot leading the "export recommended" badge (exported state uses CircleCheck icon); color from --prov-solid. */
+.dstat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--prov-solid);
+  flex: none;
+}
+/* Plain-language explanation line for each detail row, more restrained than .idet-cite. */
+.idet-exp {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--fg-3);
+}
+/* Data-status row values: semi-bold emphasis but smaller than the 16px section title (.idet-title),
+   not overpowering; numbers use tabular figures. */
+.dstat-v {
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--fg-1);
+  line-height: 1.4;
+}
+/* "Last exported" date: design system convention uses monospace for dates
+   (distinct from the Plex tabular figures used in .idet-num). */
+.idet-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  color: var(--fg-1);
+  line-height: 1.5;
+}
+
+/* ============================================================ GUIDE (/guide pre-assessment)
+   Domain navigation rows (.guide-row) reuse the intro page's .howto-ic icon block + card style;
+   scale cards reuse kit.css .scale-card with one added "who it's for" .guide-fit-pill row. */
+.guide {
+  max-width: 640px;
+  margin: 0 auto;
+}
+/* Unified gap from page title (.page-title global margin:0) to the list/cards below,
+   consistent across all flows. Set to --gap-block (22), matching history/data/library page titles. */
+.guide .page-title {
+  margin-bottom: var(--gap-block);
+}
+/* Disclaimer callout to scale cards */
+.guide .cal {
+  margin-bottom: var(--space-4);
+}
+/* Scale card to privacy line */
+.guide .privacy-line {
+  margin-top: var(--space-5);
+}
+.guide-ctx {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 6px;
+}
+
+/* Library home entry card */
+.guide-entry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 24px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+  transition:
+    box-shadow var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease);
+}
+.guide-entry:hover {
+  box-shadow: var(--shadow-3);
+  border-color: var(--border-2);
+}
+.guide-entry-ic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+}
+.guide-entry-ic .icon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.guide-entry-tx {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.guide-entry-t {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--fg-1);
+}
+.guide-entry-d {
+  font-size: var(--fs-sm);
+  color: var(--fg-2);
+  line-height: var(--lh-normal);
+}
+.guide-entry-go {
+  flex: none;
+  color: var(--accent);
+  display: flex;
+}
+
+/* Domain navigation rows */
+.guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.guide-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  min-height: 66px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  transition:
+    box-shadow var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease);
+}
+.guide-row:hover {
+  box-shadow: var(--shadow-2);
+  border-color: var(--border-2);
+  transform: translateY(-2px);
+}
+.guide-row-ic {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+}
+.guide-row-ic .icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+.guide-row-tx {
+  flex: 1;
+  min-width: 0;
+}
+.guide-row-t {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg-1);
+}
+.guide-row-d {
+  display: block;
+  font-size: 13.5px;
+  color: var(--fg-2);
+  line-height: 1.5;
+  margin-top: 2px;
+}
+.guide-row-go {
+  flex: none;
+  color: var(--accent);
+  display: flex;
+}
+
+/* Scale card bottom row: "who it's for" + enter arrow (.sc-go pushed right via margin-left:auto) */
+.guide-fit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.guide-fit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-on-soft);
+  background: var(--accent-soft);
+  padding: 4px 11px;
+  border-radius: var(--r-full);
+}
+.guide-fit-pill .icon svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}

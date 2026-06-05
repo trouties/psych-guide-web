@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>psych-guide 精神医学量表自测</title>
+    <meta
+      name="description"
+      content="本地优先的精神医学量表自测工具。收录多份公有领域 / 自由使用的常用临床量表，涵盖抑郁、焦虑、压力、躯体化等维度，按困扰类型分类，每份标注来源与版权。打开即用，无需注册；自动计分并给出严重度解读；结果仅存于本人设备，不上传。适合就诊前做初步自我筛查，不替代专业诊断。"
+    />
+    <!-- Apply the saved theme and accessibility preferences (color-vision assist / structural cues)
+         before first paint to avoid a flash; when unset the theme follows the OS via CSS,
+         and accessibility preferences default to off.
+         Under a strict CSP, configure the corresponding hash for this inline script. -->
+    <script>
+      try {
+        const d = document.documentElement.dataset;
+        const t = localStorage.getItem('pg.theme');
+        if (t === 'light' || t === 'dark') d.theme = t;
+        if (localStorage.getItem('pg.cvd') === 'assist') d.cvd = 'assist';
+        if (localStorage.getItem('pg.cues') === 'on') d.cues = 'on';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

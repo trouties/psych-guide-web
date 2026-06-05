@@ -1,0 +1,1407 @@
+/* psych-guide — component + screen styles (Calm Clinic).
+   Fonts are self-hosted via @fontsource (imported in main.tsx); no external
+   font request here, per the project's offline-first constraint. */
+
+* {
+  box-sizing: border-box;
+}
+html {
+  /* Always reserve scrollbar gutter: eliminates centering jump between scrollable / non-scrollable pages */
+  scrollbar-gutter: stable;
+  /* Standard property (Firefox, Chrome 121+, Safari 18.4+): thin + themed color */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-2) transparent;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+/* WebKit fallback (older Safari / Chrome): thin pill thumb, inset whitespace */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: var(--r-full);
+  border: 3px solid var(--bg-1);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-3);
+}
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon svg {
+  stroke-width: 1.9;
+}
+button {
+  font-family: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- shell ---------------------------------------------------------------- */
+.shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+/* Sticky top-bar stack: the top bar + report sub-header slot stick to the top together
+   as a single block, so the toolbar naturally falls below the top bar without measuring
+   its height (adapts to narrow-screen wrapping / bilingual label lengths).
+   Empty slot is zero-height, so on non-report pages this behaves exactly as "top bar only sticky". */
+.topbar-stack {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+/* Frosted glass on the sticky stack's ::before (single layer): top bar and report toolbar
+   share one frosted rectangle, eliminating the hairline seam caused by two independent
+   backdrop-filters sampling at fractional-pixel boundaries. The pseudo-element has no DOM
+   descendants, so it cannot become the backdrop root for the in-header info popover (.ipop) —
+   the popover's frosted glass still samples the page normally
+   (guarded by src/test/frosted-glass.test.ts). backdrop-filter is forbidden on the element itself (same reason). */
+.topbar-stack::before {
+  content: "";
+  position: absolute;
+  /* Extend 2px above: at top:0, fractional-pixel / non-integer scaling leaves an antialiased
+     transparent sliver at the very top of the viewport; covering 2px extra (overflowing
+     outside the viewport, invisible) eliminates the gap. */
+  inset: -2px 0 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg-1) 86%, transparent);
+  backdrop-filter: var(--frost-filter);
+}
+/* .header itself is transparent (frosted glass provided by the stack layer);
+   relative is kept only for potential internal positioning; border-bottom acts as a divider. */
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--border-1);
+}
+/* When the toolbar slot is non-empty (report page), use a stronger divider (--border-3)
+   between the top bar and toolbar: under a single frosted layer the line is no longer washed
+   out by a second layer, but --border-1/2 on warm paper + sub-pixel spreading from non-integer
+   scaling still renders too faint; --border-3 (the strongest hairline) ensures visibility.
+   :has applies only on the report page; other pages keep --border-1 on the top bar's bottom edge. */
+.topbar-stack:has(#page-toolbar-root:not(:empty)) .header {
+  border-bottom-color: var(--border-2);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex: none;
+}
+.brand svg.mark {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  flex: none;
+}
+.brand .wm {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.brand .wm .g {
+  color: var(--accent);
+}
+.brand .sub {
+  font-size: 12px;
+  color: var(--fg-3);
+  margin-left: 2px;
+}
+.nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+.nav a,
+.nav button {
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: all var(--dur-1) var(--ease);
+}
+.nav a:hover,
+.nav button:hover {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+.nav a.active,
+.nav button.active {
+  background: var(--accent-soft);
+  color: var(--accent-on-soft);
+}
+.nav .icon svg {
+  width: 16px;
+  height: 16px;
+}
+.spacer {
+  flex: 1;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--bg-3);
+  border-radius: var(--r-full);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all var(--dur-1) var(--ease);
+}
+.seg button.on {
+  background: var(--bg-2);
+  color: var(--fg-1);
+  box-shadow: var(--shadow-1);
+}
+.seg .icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 40px) 72px;
+}
+
+/* ---- buttons -------------------------------------------------------------- */
+.btn {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--r-md);
+  padding: 13px 20px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: var(--tap);
+  transition:
+    background var(--dur-1) var(--ease),
+    box-shadow var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+.btn .icon svg {
+  width: 17px;
+  height: 17px;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn--primary {
+  background: var(--accent);
+  color: var(--fg-on-accent);
+}
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+.btn--primary:active {
+  background: var(--accent-press);
+}
+.btn--secondary {
+  background: var(--bg-2);
+  color: var(--fg-1);
+  border-color: var(--border-2);
+  box-shadow: var(--shadow-1);
+}
+.btn--secondary:hover {
+  border-color: var(--border-3);
+  background: var(--bg-inset);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--accent-on-soft);
+}
+.btn--ghost:hover {
+  background: var(--accent-soft);
+}
+.btn--disabled,
+.btn:disabled {
+  background: var(--bg-3);
+  color: var(--fg-3);
+  cursor: not-allowed;
+  box-shadow: none;
+  border-color: transparent;
+}
+.btn--disabled:active,
+.btn:disabled:active {
+  transform: none;
+}
+
+/* ---- pills / badges ------------------------------------------------------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  white-space: nowrap;
+}
+.pill--cat {
+  color: var(--privacy);
+  background: var(--privacy-soft);
+}
+.abbr-badge {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--accent-on-soft);
+  background: var(--accent-soft);
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+}
+/* Library card "in progress" badge: calm accent soft background, not an alert */
+.draft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+  color: var(--accent-on-soft);
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+.draft-badge .icon svg {
+  width: 13px;
+  height: 13px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- disclaimer & privacy ------------------------------------------------- */
+.disclaimer {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--bg-3);
+  border: 1px solid var(--border-1);
+}
+.disclaimer.is-urgent {
+  border-color: color-mix(in srgb, var(--privacy) 32%, transparent);
+}
+.disclaimer .icon svg {
+  width: 19px;
+  height: 19px;
+  color: var(--privacy);
+}
+.disclaimer.is-urgent .icon svg {
+  color: var(--privacy);
+}
+.disclaimer p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-1);
+}
+.privacy-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--privacy);
+}
+.privacy-line .icon svg {
+  width: 15px;
+  height: 15px;
+}
+.source-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  color: var(--fg-3);
+  line-height: 1.5;
+}
+.source-kind {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent-on-soft);
+  white-space: nowrap;
+  flex: none;
+}
+
+/* ---- dev notice (temporary: shown during beta, remove once the site is stable) --- */
+.dev-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.dev-notice .icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex: none;
+}
+.dev-notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dev-notice p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-1);
+}
+.dev-notice a {
+  color: var(--accent-on-soft);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ---- cards ---------------------------------------------------------------- */
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+.panel {
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  padding: 20px;
+}
+
+/* fade for screen + question transitions.
+   Single global fadeUp definition (.fade / .ipop / .bs-desc share the same shape,
+   each with its own duration). reduced-motion fallback is handled globally by setting
+   durations to 0 in tokens.css; no animation:none repetition here. */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade {
+  animation: fadeUp var(--dur-3) var(--ease);
+}
+
+/* Opacity-only entrance (no translate), used for data visualizations (trend / factor charts):
+   wide SVGs should not float up — gentle fade-in only. reduced-motion handled by token durations → 0. */
+@keyframes fadeSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-soft {
+  animation: fadeSoft var(--dur-2) var(--ease);
+}
+
+/* ---- library -------------------------------------------------------------- */
+.lib-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4); /* 16 — search ↔ filters */
+  /* Filters ↔ first card row: matches the card grid gap (16), not section rhythm */
+  margin-bottom: var(--space-4);
+}
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-2);
+  background: var(--bg-inset);
+  max-width: 540px;
+}
+.search-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-field .icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--fg-3);
+}
+.search-field input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--fg-1);
+  width: 100%;
+}
+.search-field input::placeholder {
+  color: var(--fg-3);
+}
+.clearx {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--fg-3);
+  display: flex;
+  padding: 4px;
+  border-radius: var(--r-sm);
+}
+.clearx:hover {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chip {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--r-full);
+  white-space: nowrap;
+  border: 1px solid var(--border-2);
+  background: var(--bg-2);
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: all var(--dur-1) var(--ease);
+}
+.chip:hover {
+  border-color: var(--border-3);
+  color: var(--fg-1);
+}
+.chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--fg-on-accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+.scale-card {
+  text-align: left;
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all var(--dur-2) var(--ease);
+}
+.scale-card:hover {
+  box-shadow: var(--shadow-2);
+  border-color: var(--border-2);
+  transform: translateY(-2px);
+}
+.sc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sc-cats {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sc-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fg-1);
+  line-height: 1.3;
+}
+.sc-desc {
+  font-size: 13.5px;
+  color: var(--fg-2);
+  line-height: 1.55;
+  flex: 1;
+}
+.sc-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.sc-meta .d {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--fg-3);
+}
+.sc-go {
+  margin-left: auto;
+  color: var(--accent);
+  display: flex;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--fg-3);
+}
+.empty .icon svg {
+  color: var(--fg-3);
+}
+.empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.empty-hint {
+  font-size: 14px;
+  color: var(--fg-2);
+  max-width: 40ch;
+}
+.empty.big {
+  padding: 80px 20px;
+}
+
+/* ---- shared screen header bits -------------------------------------------- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--fg-2);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 0;
+  margin-bottom: 14px;
+}
+.back-link:hover {
+  color: var(--fg-1);
+}
+.page-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+/* Library title ↔ search field: adds margin on top of .lib-head flex gap (--space-4=16)
+   to reach the section rhythm --gap-block (22), matching history/data/guide page title gaps;
+   search ↔ filters remains 16, unaffected. Same specificity — placed after .page-title to take effect. */
+.lib-title {
+  margin-bottom: calc(var(--gap-block) - var(--space-4));
+}
+
+/* ---- answer --------------------------------------------------------------- */
+.answer-wrap,
+.result-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.answer-head {
+  /* Instructions ↔ progress: grouped as one header unit, tighter than section rhythm */
+  margin-bottom: var(--space-3);
+}
+.ah-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ah-name {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+.ah-instr {
+  font-size: 15.5px;
+  color: var(--fg-2);
+  line-height: 1.65;
+  margin: 10px 0 0;
+}
+.progress {
+  margin-bottom: var(--gap-block);
+}
+.prog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--fg-2);
+  margin-bottom: 8px;
+}
+.prog-q {
+  color: var(--fg-3);
+}
+.track {
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--bg-3);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--r-full);
+  transition: width var(--dur-3) var(--ease);
+}
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.pd {
+  width: 22px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--bg-3);
+  cursor: pointer;
+  transition: all var(--dur-1);
+}
+.pd.done {
+  background: var(--accent);
+}
+.pd.cur {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.qcard {
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: 26px;
+  margin-bottom: var(--gap-block);
+}
+.qnum {
+  font-size: 13px;
+  color: var(--fg-3);
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+.qstem {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--fg-1);
+  /* Stem ↔ options: question and its options are one group, tighter than section rhythm */
+  margin-bottom: var(--space-4);
+  text-wrap: pretty;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-2);
+  background: var(--bg-2);
+  font-size: 16px;
+  color: var(--fg-1);
+  cursor: pointer;
+  min-height: 56px;
+  text-align: left;
+  transition: all var(--dur-1) var(--ease);
+}
+.opt:hover {
+  border-color: var(--border-3);
+  background: var(--bg-inset);
+}
+.opt .mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-3);
+  flex: none;
+  display: grid;
+  place-items: center;
+  transition: border-color var(--dur-1);
+}
+.opt-label {
+  flex: 1;
+  line-height: 1.45;
+}
+.opt.sel {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-on-soft);
+}
+.opt.sel .mark {
+  border-color: var(--accent);
+}
+.opt.sel .mark::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.answer-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--gap-block);
+  flex-wrap: wrap;
+}
+.answer-nav .btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* ---- result --------------------------------------------------------------- */
+.result-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: var(--gap-block);
+}
+.rh-name {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0;
+}
+/* When a record is opened from history, shows it is a historical entry (completion date). */
+.rh-context {
+  flex-basis: 100%;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+.score-hero {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.sh-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.sh-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 62px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--sv);
+  letter-spacing: -0.025em;
+}
+.sh-max {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  color: var(--fg-3);
+}
+.sh-tot {
+  font-size: 14px;
+  color: var(--fg-3);
+  align-self: flex-end;
+  margin-bottom: 6px;
+}
+.sh-band {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+.sh-desc {
+  font-size: 14.5px;
+  color: var(--fg-2);
+  line-height: 1.6;
+  margin: 0;
+}
+.dims {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dim-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.dim-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dim-score {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 24px;
+  font-weight: 600;
+}
+.dim-max {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--fg-3);
+}
+.dim-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-3);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+.dim-fill {
+  height: 100%;
+  border-radius: var(--r-full);
+  transition: width var(--dur-3) var(--ease);
+}
+.dim-desc {
+  font-size: 13.5px;
+  color: var(--fg-2);
+  line-height: 1.55;
+  margin: 10px 0 0;
+}
+/* The result meaning panel (.bs-desc) and site disclaimer (.disclaimer) are both
+   neutral-gray panels; adjacent they can blend together. Extra top margin clearly
+   separates "what your result means" from "site disclaimer". */
+.result-wrap .disclaimer {
+  margin: 28px 0 20px;
+}
+.result-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+}
+.result-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---- history -------------------------------------------------------------- */
+.trend-panel {
+  margin-top: var(--gap-block);
+  margin-bottom: var(--gap-block);
+}
+.trend-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.trend-head .seg {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.trend-head .seg::-webkit-scrollbar {
+  display: none;
+}
+.trend {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.trend text {
+  font-family: var(--font-sans);
+}
+.trend .axis {
+  stroke: var(--border-2);
+  stroke-width: 1;
+}
+.trend .ytick {
+  fill: var(--fg-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.trend .trend-line {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.trend .ptlabel {
+  fill: var(--fg-2);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.trend-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--fg-3);
+  margin-top: 8px;
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: var(--gap-block);
+}
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  flex-wrap: wrap;
+}
+.tl-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tl-date {
+  font-size: 13px;
+  color: var(--fg-2);
+}
+.tl-dims {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.tl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--r-full);
+}
+.tl-score {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  margin-left: 2px;
+}
+.tl-del {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition: all var(--dur-1) var(--ease);
+}
+.tl-del:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---- confirm dialog ------------------------------------------------------- */
+.confirm-dialog {
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+  color: var(--fg-1);
+  box-shadow: var(--shadow-3);
+  padding: 0;
+  max-width: 380px;
+  width: calc(100% - 32px);
+}
+.confirm-dialog::backdrop {
+  background: var(--overlay);
+}
+.cd-body {
+  padding: 22px;
+}
+.cd-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.cd-msg {
+  font-size: 14px;
+  color: var(--fg-2);
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+.cd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---- mobile-first responsive (≤600px) ------------------------------------ */
+@media (max-width: 600px) {
+  .header {
+    gap: 8px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+  .brand .wm {
+    display: none;
+  } /* mark stands in for the wordmark */
+  .nav {
+    margin-left: 0;
+    gap: 2px;
+  }
+  .nav button {
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+  .seg button {
+    padding: 6px 10px;
+  }
+
+  .main {
+    padding: 18px 16px 56px;
+  }
+  .page-title {
+    font-size: 22px;
+  }
+  .ah-name,
+  .rh-name {
+    font-size: 19px;
+  }
+  .ah-instr {
+    font-size: 15px;
+  }
+
+  .qcard {
+    padding: 18px 16px;
+  }
+  .qstem {
+    font-size: 18px;
+  }
+  .opt {
+    font-size: 15.5px;
+    padding: 14px 14px;
+  } /* keeps 56px tap target */
+
+  /* full-width stacked nav buttons — easy thumb reach */
+  .answer-nav {
+    gap: 10px;
+  }
+  .answer-nav .btn {
+    min-width: 0;
+    flex: 1 1 46%;
+  }
+
+  .score-hero {
+    gap: 16px;
+  }
+  .sh-num {
+    font-size: 52px;
+  }
+  .result-actions .btn {
+    flex: 1 1 100%;
+  } /* stack actions full-width */
+
+  .tl-row {
+    gap: 10px;
+  }
+  .tl-dims {
+    margin-left: 0;
+    width: 100%;
+  } /* chips drop below the date */
+}
+@media (max-width: 380px) {
+  .answer-nav .btn {
+    flex: 1 1 100%;
+  } /* one button per row on tiny screens */
+}
+
+/* ---- utilities added for the production app ------------------------------- */
+/* visually-hidden native radio: keeps role=radio + keyboard a11y, hides chrome */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+/* History page header row ↔ content below: section rhythm (replaces former inline margin) */
+.history-wrap > .spread {
+  margin-bottom: var(--gap-block);
+}
+/* History empty state: section rhythm between privacy note and the Callout above (replaces former inline margin) */
+.hist-empty-foot {
+  margin-top: var(--gap-block);
+  text-align: center;
+}
+.history-wrap,
+.data-wrap,
+.notfound-wrap {
+  width: 100%;
+}
+
+/* radio option focus: lift the ring to the label since the input is hidden */
+.opt:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* remaining-count hint under a disabled submit */
+.submit-hint {
+  font-size: 13px;
+  color: var(--fg-3);
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* data page: title row (title + status badge) + privacy line + actions */
+.data-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  /* Title ↔ privacy line: kept close as one group (same as history page title ↔ privacy line),
+     not section rhythm; privacy line ↔ buttons below uses --gap-block (via .data-actions margin-top). */
+  margin-bottom: var(--space-2);
+}
+.data-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: var(--gap-block);
+}
+/* Import / export equal width, symmetrically filling the full row. */
+.data-actions .btn {
+  flex: 1 1 0;
+}
+.data-status {
+  font-size: 13.5px;
+  color: var(--fg-2);
+  margin: 10px 0 0;
+}
+.file-btn {
+  position: relative;
+  overflow: hidden;
+}
+.file-btn input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* data page: AI-assisted interpretation card (reuses .howto / .cal--card icon-header-card pattern) */
+.ai-card {
+  margin-top: var(--gap-block);
+  padding: 20px;
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ai-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+/* Icon tile: matches .howto-ic / .cal--card .cal-ic (42px soft-teal rounded block) */
+.ai-ic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+}
+.ai-ic svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.ai-title {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.ai-body {
+  font-size: var(--fs-sm);
+  color: var(--fg-2);
+  line-height: var(--lh-normal);
+  margin: 0;
+}
+.ai-card .btn {
+  width: 100%;
+}
+.ai-cta {
+  margin-bottom: -6px;
+}
+/* "How to use" disclosure: hairline divider + remove native triangle + rotating chevron */
+.ai-how {
+  border-top: 1px solid var(--border-1);
+  padding-top: 14px;
+}
+.ai-how > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--accent-on-soft);
+}
+.ai-how > summary::-webkit-details-marker {
+  display: none;
+}
+.ai-how > summary .chev {
+  display: inline-flex;
+  transition: transform var(--dur-2) var(--ease);
+}
+.ai-how[open] > summary .chev {
+  transform: rotate(90deg);
+}
+.ai-steps {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--fg-2);
+  line-height: var(--lh-relaxed);
+}
+.ai-steps li {
+  margin-bottom: 4px;
+}
+
+/* ---- update prompt (PWA) -------------------------------------------------- */
+.update-prompt {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: calc(100vw - 40px);
+  padding: 12px 16px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  color: var(--fg-1);
+  font-size: 14px;
+}
+.update-prompt .btn {
+  padding: 8px 14px;
+  min-height: 0;
+  font-size: 14px;
+}

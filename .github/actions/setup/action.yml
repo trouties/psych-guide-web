@@ -1,0 +1,22 @@
+name: Setup
+description: Install Node + pnpm (via Corepack) and project dependencies
+runs:
+  using: composite
+  steps:
+    # 用 Node 24 自带的 Corepack 激活 pnpm(读 package.json 的 packageManager 字段)。
+    # 不用 pnpm/action-setup:它是 Node20 JS action,其 self-installer 在 Node20 下
+    # 跑会触发 ERR_PNPM_UNSUPPORTED_ENGINE(pnpm 11.5 要求 Node>=22.13)。
+    - uses: actions/setup-node@v6
+      with:
+        node-version-file: .nvmrc
+    - run: corepack enable
+      shell: bash
+    # 第二次调用:pnpm 已在 PATH,启用 pnpm store 缓存。
+    - uses: actions/setup-node@v6
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    # --ignore-scripts:CI 不需要 lefthook 的 git hooks,且构建二进制(biome/rollup)
+    # 经 optionalDependencies 安装而非 postinstall,跳过脚本可避开 ERR_PNPM_IGNORED_BUILDS。
+    - run: pnpm install --frozen-lockfile --ignore-scripts
+      shell: bash

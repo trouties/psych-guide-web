@@ -1,0 +1,253 @@
+{
+  "app": { "title": "psych-guide Mental Health Self-Assessment" },
+  "nav": { "library": "Scales", "history": "History", "data": "Data" },
+  "language": { "label": "Language" },
+  "theme": { "label": "Theme", "light": "Light", "dark": "Dark" },
+  "a11y": {
+    "label": "Accessibility",
+    "colorVision": {
+      "label": "Color-vision palette",
+      "hint": "Blue–orange ramp, easier to tell apart with color-vision deficiency",
+      "standard": "Standard",
+      "assist": "Assist"
+    },
+    "cues": {
+      "label": "Structural cues",
+      "hint": "Add non-color markers to charts (rings, checks, text)",
+      "off": "Off",
+      "on": "On"
+    }
+  },
+  "common": { "clear": "Clear", "cancel": "Cancel", "details": "Details", "close": "Close" },
+  "privacy": { "line": "Your answers stay on this device." },
+  "welcome": {
+    "title": "Welcome to psych-guide",
+    "lede": "A mental-health self-assessment tool. Pick a scale and answer the questions to get a preliminary screening result, then track changes over time on this device.",
+    "risk": "These scales are screening tools, not a substitute for professional diagnosis. If you're struggling, talking to someone you trust or a healthcare provider can help.",
+    "start": "Get started"
+  },
+  "category": {
+    "depression": "Depression",
+    "anxiety": "Anxiety",
+    "stress": "Stress",
+    "distress": "Distress",
+    "paranoia": "Paranoia",
+    "ptsd": "PTSD",
+    "substance-use": "Substance Use",
+    "somatic": "Somatic Symptoms",
+    "wellbeing": "Well-being",
+    "sleep": "Sleep",
+    "perinatal": "Perinatal",
+    "child": "Children & Adolescents",
+    "general-symptoms": "General Symptoms",
+    "adhd": "ADHD",
+    "bipolar": "Bipolar Disorder"
+  },
+  "disclaimer": {
+    "text": "Talking with someone you trust about your risk of anxiety or depression can be very important. A doctor or other health professional can support you and help ease these symptoms.",
+    "urgentText": "If you're not feeling well right now, you don't have to face it alone. Talk with someone you trust about how you feel, or reach out to a doctor or counselor — it often helps more than you might expect. Seeking support is a way of taking care of yourself."
+  },
+  "dev": {
+    "notice": "Dev: this site is in testing. Verifying clinical evidence, reviewing translations, and tracing copyright for the questionnaires are not yet complete.",
+    "contact": "Get in touch to help: "
+  },
+  "guide": {
+    "entry": {
+      "title": "Not sure which to take?",
+      "text": "Start from a common concern and find a scale that fits."
+    },
+    "q1": "What's been on your mind lately?",
+    "questionFallback": "Pick the closest one.",
+    "scalesTitle": "Scales that may fit",
+    "notDiagnosis": "These are self-screening tools, not a substitute for professional diagnosis.",
+    "back": "Back"
+  },
+  "library": {
+    "searchPlaceholder": "Search by name, abbreviation, or category",
+    "all": "All",
+    "items": "{{count}} items",
+    "draftBadge": "In progress",
+    "emptyTitle": "No matching scales",
+    "emptyHint": "Try a different keyword, or clear the filters.",
+    "restricted": {
+      "hads": {
+        "title": "About the HADS (Hospital Anxiety and Depression Scale)",
+        "text": "This scale isn't included here for copyright reasons. The HADS copyright is held by its authors A.S. Zigmond and R.P. Snaith (1983, 1992, 1994); the original items were first published in 1983 in Acta Psychiatrica Scandinavica (vol. 67, pp. 361–370), and the current publishing and distribution rights as an assessment tool are held by GL Assessment, UK. The HADS is protected by international copyright across all languages and may not be used without permission, so its items aren't provided here."
+      },
+      "spin": {
+        "title": "About the SPIN (Social Phobia Inventory)",
+        "text": "This scale isn't included here for copyright reasons. The Social Phobia Inventory (SPIN) and its short form, the mini-SPIN, are copyrighted by their author Jonathan Davidson (1995, 2008, 2014/2015) and are managed by the same rights holder as the CD-RISC family of scales; the original validation study was published in 2000 in the British Journal of Psychiatry (vol. 176, pp. 379–386). SPIN may not be reproduced or distributed in any form without the copyright holder's written permission — a restriction that covers the original and all translations."
+      },
+      "dess": {
+        "title": "About the DESS (Discontinuation-Emergent Signs and Symptoms)",
+        "text": "This scale isn't included here for copyright reasons. The Discontinuation-Emergent Signs and Symptoms checklist (DESS) was developed by Rosenbaum, Fava, and colleagues in 1998 and was first published in Biological Psychiatry (vol. 44, pp. 77–87). The scale carries no open license: copyright in the article text is held by the publisher (Elsevier), while copyright in the instrument itself typically rests with the original authors, and the two are separable. Using the full instrument in a public screening tool requires obtaining permission in advance."
+      },
+      "odq": {
+        "title": "About the ODQ (Oxford Depression Questionnaire)",
+        "text": "This scale isn't included here for copyright reasons. The Oxford Depression Questionnaire (ODQ) was developed by Guy M. Goodwin and Jonathan Price of the University of Oxford; the original paper is Price et al. (J Affect Disord, 2012, 140(1): 66–74). Copyright is held by Oxford University Innovation Limited (© 2011, all rights reserved) — neither public domain nor an open license — and every translation remains under OUI's copyright. Any use requires applying through OUI and signing a license agreement, and digital administration requires separate approval."
+      }
+    }
+  },
+  "answer": {
+    "answered": "Answered {{count}}/{{total}}",
+    "remaining": "Just {{count}} more to submit",
+    "prev": "Previous",
+    "next": "Next",
+    "submit": "Submit"
+  },
+  "result": {
+    "title": "Result",
+    "total": "Total",
+    "again": "Take again",
+    "viewHistory": "View history",
+    "mdqParts": {
+      "title": "Your three-part responses",
+      "part1": "Part 1 · Symptom count (cutoff 7)",
+      "part2": "Part 2 · Symptoms co-occurred",
+      "part3": "Part 3 · Functional impairment",
+      "met": "Met",
+      "unmet": "Not met",
+      "hint": "A full positive screen requires all three parts. Chinese research suggests relying primarily on Part 1 (symptom count, cutoff 7)."
+    }
+  },
+  "band": {
+    "score": "Score",
+    "myResult": "My result"
+  },
+  "norm": {
+    "caption": "Gray reference bands show each group's 25th–75th percentile range; the tick marks the median."
+  },
+  "trend": {
+    "midNote": "A change of {{mid}}+ points between assessments marks a meaningful shift; smaller ups and downs are normal variation.",
+    "improved": "meaningful improvement",
+    "worsened": "meaningful worsening"
+  },
+  "provenance": {
+    "authoritative": "Authoritative",
+    "site": "Site translation",
+    "viewDetails": "view details"
+  },
+  "scaleInfo": {
+    "title": "About this scale",
+    "name": "Name",
+    "metaKey": "Items · Scoring · Window",
+    "metaValue": "{{items}} items · {{range}} · {{window}}",
+    "metaValueNoWindow": "{{items}} items · {{range}}",
+    "source": "Source",
+    "origin": "Origin",
+    "citation": "Citation",
+    "itemsUnit": "items"
+  },
+  "intro": {
+    "scoringLabel": "Scoring",
+    "aboutLabel": "~",
+    "minutesUnit": "min",
+    "howToTitle": "How to answer",
+    "windowTraitBefore": "No fixed time window — answer based on ",
+    "windowTraitHighlight": "how you generally are",
+    "windowTraitAfter": ".",
+    "noWrongAnswer": "There are no right or wrong answers — go with your first instinct.",
+    "start": "Start",
+    "resumeContinue": "Resume last attempt ({{answered}}/{{total}})",
+    "resumeRestart": "Start over",
+    "window": {
+      "twoWeeks": "the past 2 weeks",
+      "oneWeek": "the past week",
+      "severalDays": "the past several days",
+      "oneMonth": "the past month",
+      "fourWeeks": "the past 4 weeks",
+      "threeMonths": "the past 3 months",
+      "sixMonths": "the past 6 months",
+      "oneYear": "the past year"
+    }
+  },
+  "history": {
+    "title": "History",
+    "trend": "Score trend",
+    "empty": "No assessments yet.",
+    "emptyHint": "Once you complete an assessment, your score trend will appear here.",
+    "toLibrary": "Go to scales",
+    "viewDetail": "View result detail for {{abbr}} {{date}}",
+    "delete": "Delete",
+    "deleteConfirm": "Are you sure you want to delete this record?",
+    "profile": {
+      "tab": "Factor profile",
+      "cutoff": "Positive cutoff",
+      "latestLabel": "{{date}} (latest)",
+      "previousLabel": "{{date}} (previous)",
+      "normRef": "General population (p25–p75)",
+      "normCompare": "Population median {{p50}} (p25–p75 {{p25}}–{{p75}}).",
+      "elevatedSummary": "{{elevated}} of {{total}} factors elevated"
+    }
+  },
+  "backup": {
+    "reminderTitle": "Back up your results",
+    "reminderText": "You have {{count}} new assessment(s). You can keep a local copy.",
+    "exportNow": "Export now",
+    "snooze": "Not now"
+  },
+  "data": {
+    "export": "Export JSON",
+    "import": "Import JSON",
+    "imported": "Imported",
+    "importFailed": "Import didn't work — please check the file.",
+    "status": {
+      "title": "Data status",
+      "viewDetails": "View data status",
+      "chipGood": "Exported",
+      "chipNeeds": "Export suggested",
+      "retentionLabel": "On-device retention",
+      "retentionPersisted": "Protected",
+      "retentionUnpersisted": "Not protected",
+      "retentionUnsupported": "Not supported by this browser",
+      "retentionExp": "Whether the browser promises to keep the data on this device. When it doesn't, it may be cleared under storage pressure — regular exports are the reliable safeguard.",
+      "lastExportLabel": "Last export",
+      "neverExported": "Never exported",
+      "unexportedLabel": "Not yet exported",
+      "unexportedExp": "These records haven't been exported yet — exporting once lets you restore them after switching devices or clearing the browser."
+    },
+    "ai": {
+      "title": "Let AI help you understand your results",
+      "body": "Turn your assessment history into a file and send it to an AI assistant, asking it to explain in plain language what the numbers behind your results mean.",
+      "privacy": "You share the file with a third-party AI, and your data leaves this device in the process. An AI can't replace a professional diagnosis — its interpretation is for reference only.",
+      "share": "Share with AI",
+      "download": "Download file",
+      "emptyHint": "Complete an assessment first, then this will be available.",
+      "statusShared": "File shared — open your AI app and start asking.",
+      "statusDownloaded": "File downloaded — just upload it in your AI app.",
+      "howTitle": "How does this work?",
+      "how1": "Tap the button above to create the file and share it.",
+      "how2": "Pick your AI app from the share menu.",
+      "how3": "Attach the file in an AI conversation and send it — a ready-made prompt is already at the top, so just send.",
+      "how4": "Your AI not in the share menu? Choose \"Download\", then upload the file manually in the app.",
+      "consentTitle": "A few things before you share",
+      "consentBody": "psych-guide keeps your data on this device by default. Once you continue, your assessment history is turned into a file that you share with a third-party AI — your data leaves the device in the process. The file contains only questionnaire names, scores, and band descriptions, not your answer to each question.",
+      "consentConfirm": "Got it, continue"
+    }
+  },
+  "report": {
+    "title": "Export report",
+    "preview": "Report preview",
+    "back": "Back to result",
+    "contents": "Report contents",
+    "items": "Item responses",
+    "trend": "History trend",
+    "print": "Save as PDF",
+    "saveImage": "Save as image",
+    "imagePreparing": "Preparing… tap again",
+    "imageError": "Export failed — tap to retry",
+    "completedAt": "Completed {{date}}",
+    "disclaimer": "This report shows self-screening results, not a professional diagnosis.",
+    "footerBrand": "generated by psych-guide",
+    "open": "Export report"
+  },
+  "update": {
+    "available": "A new version is available",
+    "refresh": "Refresh",
+    "later": "Later"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "hint": "We couldn't find that page."
+  }
+}

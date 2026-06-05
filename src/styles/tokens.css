@@ -1,0 +1,544 @@
+/* ============================================================================
+   psych-guide — Design tokens: Colors & Type
+   A neutral, calm baseline theme — cool paper / slate-blue primary,
+   a colorblind-aware severity ramp that never reads as red-alert.
+   Light + dark themes are first-class. CJK is first-class.
+
+   This is an intentionally generic token set so the architecture is easy to
+   read and re-theme. The polished production palette lives on the reference
+   deployment (see README) and is not part of this repository.
+   ----------------------------------------------------------------------------
+   USAGE
+     <html data-theme="light">  or  <html data-theme="dark">
+     (defaults to light; respects prefers-color-scheme when no attr is set)
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   1. FONT FAMILIES
+   -------------------------------------------------------------------------- */
+:root {
+  /* Latin UI + display. Plex Sans = precise, humane, trustworthy (not cold). */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* CJK companion used in design previews so CJK text renders consistently. */
+  --font-cjk: "IBM Plex Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  /* PRODUCTION stack — ship this for zero-byte, offline-first CJK. */
+  --font-cjk-system: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  /* Numbers, scores, citations, data — clinical precision, tabular figures. */
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* The everyday text stack: Latin first, CJK fallback — one var to rule body.
+     PRODUCTION: CJK on the system stack (0 bytes, offline-first) — Plex Sans SC
+     (--font-cjk) is reserved for the design previews only. */
+  --font-ui: var(--font-sans), var(--font-cjk-system);
+
+  /* Tabular numbers everywhere they matter (scores, counts, dates). */
+  --num: "tnum" 1, "lnum" 1;
+}
+
+/* ----------------------------------------------------------------------------
+   2. TYPE SCALE  (rem-based, fluid-friendly; 1rem = 16px)
+   -------------------------------------------------------------------------- */
+:root {
+  --fs-display: 2.75rem; /* 44px — score hero, landing display          */
+  --fs-h1: 2rem; /* 32px — page title                          */
+  --fs-h2: 1.5rem; /* 24px — section title                       */
+  --fs-h3: 1.25rem; /* 20px — card title / question stem          */
+  --fs-lg: 1.125rem; /* 18px — lead body, option labels            */
+  --fs-base: 1rem; /* 16px — body                                */
+  --fs-sm: 0.875rem; /* 14px — secondary, meta                     */
+  --fs-xs: 0.75rem; /* 12px — caption, badges, source notes       */
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-normal: 1.6; /* generous — reading comfort lowers anxiety   */
+  --lh-relaxed: 1.75; /* long question stems                        */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --tracking-tight: -0.01em;
+  --tracking-wide: 0.04em; /* eyebrows / overline labels              */
+}
+
+/* ----------------------------------------------------------------------------
+   3. COLOR — LIGHT (default)
+   Cool neutral paper, near-black ink, calm slate-blue. Reads as "quiet, safe".
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces — neutral paper, layered */
+  --bg-1: #f5f5f4; /* app background                                    */
+  --bg-2: #ffffff; /* raised card / panel                               */
+  --bg-3: #ebebe9; /* sunken fill / track / subtle zone                 */
+  --bg-inset: #ffffff; /* inputs, the "cleanest" surface                  */
+
+  /* Ink — near-black, faintly cool */
+  --fg-1: #1f2328; /* primary text                                      */
+  --fg-2: #4b5159; /* secondary text                                    */
+  --fg-3: #7a818b; /* tertiary / placeholder / disabled label           */
+  --fg-on-accent: #ffffff;
+
+  /* Hairlines & dividers */
+  --border-1: #e4e4e2; /* default hairline                               */
+  --border-2: #d2d2cf; /* stronger / focused field border                */
+  --border-3: #bcbcb8; /* heavy / input hover                            */
+
+  /* Primary — calm slate-blue (care, calm, trust) */
+  --accent: #3a5876;
+  --accent-hover: #324d68; /* darken on hover                            */
+  --accent-press: #2a4257; /* darken further on press                    */
+  --accent-soft: #e7ecf1; /* tinted fill behind selected / accent zones */
+  --accent-softer: #f0f3f6;
+  --accent-on-soft: #2c4763; /* readable text on --accent-soft             */
+  --ring: #3a5876; /* focus ring color                           */
+
+  /* Privacy / on-device assurance — a calm, contained slate */
+  --privacy: #54636e;
+  --privacy-soft: #e8ebed;
+
+  /* Feedback (used sparingly; severity has its own ramp below) */
+  --positive: #3f8f6e;
+  --positive-soft: #e6f0ea;
+  --caution: #9a7424;
+  --caution-soft: #f3ecdb;
+  --danger: #a8503f; /* muted clay, NOT fire-engine red          */
+  --danger-soft: #f2e2de;
+
+  /* Shadows — soft, low, neutral-gray (calm elevation, never harsh) */
+  --shadow-1: 0 1px 2px rgba(30, 32, 36, 0.05), 0 1px 3px rgba(30, 32, 36, 0.06);
+  --shadow-2: 0 2px 6px rgba(30, 32, 36, 0.06), 0 6px 16px rgba(30, 32, 36, 0.08);
+  --shadow-3: 0 8px 24px rgba(30, 32, 36, 0.1), 0 18px 48px rgba(30, 32, 36, 0.12);
+
+  --overlay: rgba(30, 32, 36, 0.34); /* modal scrim                          */
+}
+
+/* ----------------------------------------------------------------------------
+   4. COLOR — DARK
+   Deep neutral gray (not pure black), lifted ink, brighter slate-blue accent.
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-1: #16181b;
+  --bg-2: #1f2226;
+  --bg-3: #101214;
+  --bg-inset: #131619;
+
+  --fg-1: #ecedee;
+  --fg-2: #a9adb3;
+  --fg-3: #757a80;
+  --fg-on-accent: #0b0e11;
+
+  --border-1: #2c2f34;
+  --border-2: #3b3f45;
+  --border-3: #4a4f56;
+
+  --accent: #7c9cc0;
+  --accent-hover: #90abca; /* lighten on hover in dark                  */
+  --accent-press: #a5bbd4;
+  --accent-soft: #1d2632;
+  --accent-softer: #18202a;
+  --accent-on-soft: #a7c2e2;
+  --ring: #7c9cc0;
+
+  --privacy: #8ea2b1;
+  --privacy-soft: #1a242c;
+
+  --positive: #5bb78f;
+  --positive-soft: #16241d;
+  --caution: #d3a85f;
+  --caution-soft: #2a2316;
+  --danger: #cf7d6a;
+  --danger-soft: #2c1b17;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.42), 0 8px 20px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 10px 30px rgba(0, 0, 0, 0.5), 0 22px 56px rgba(0, 0, 0, 0.62);
+
+  --overlay: rgba(4, 6, 9, 0.6);
+}
+
+/* When no explicit theme is set, follow the OS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg-1: #16181b;
+    --bg-2: #1f2226;
+    --bg-3: #101214;
+    --bg-inset: #131619;
+    --fg-1: #ecedee;
+    --fg-2: #a9adb3;
+    --fg-3: #757a80;
+    --fg-on-accent: #0b0e11;
+    --border-1: #2c2f34;
+    --border-2: #3b3f45;
+    --border-3: #4a4f56;
+    --accent: #7c9cc0;
+    --accent-hover: #90abca;
+    --accent-press: #a5bbd4;
+    --accent-soft: #1d2632;
+    --accent-softer: #18202a;
+    --accent-on-soft: #a7c2e2;
+    --ring: #7c9cc0;
+    --privacy: #8ea2b1;
+    --privacy-soft: #1a242c;
+    --positive: #5bb78f;
+    --positive-soft: #16241d;
+    --caution: #d3a85f;
+    --caution-soft: #2a2316;
+    --danger: #cf7d6a;
+    --danger-soft: #2c1b17;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.42), 0 8px 20px rgba(0, 0, 0, 0.5);
+    --shadow-3: 0 10px 30px rgba(0, 0, 0, 0.5), 0 22px 56px rgba(0, 0, 0, 0.62);
+    --overlay: rgba(4, 6, 9, 0.6);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   5. SEVERITY RAMP  (sequential, calm → concern)
+   Hue + lightness both progress, so it survives grayscale & color-blindness.
+   ALWAYS pair with a text label and/or icon — never color alone.
+   Tiers map to data `severity` keys:
+     0 minimal/normal · 1 mild · 2 moderate · 3 moderately-severe ·
+     4 severe · 5 extreme
+   Each tier: solid (dot/line/icon) · soft (panel/chip bg) · on (text on soft)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --sev-0: #5a9e78;
+  --sev-0-soft: #e7f1ea;
+  --sev-0-on: #346a4f; /* green       */
+  --sev-1: #86a35f;
+  --sev-1-soft: #ecefdb;
+  --sev-1-on: #59642f; /* olive       */
+  --sev-2: #b3a455;
+  --sev-2-soft: #f0ecd3;
+  --sev-2-on: #6c5f20; /* gold        */
+  --sev-3: #c89a55;
+  --sev-3-soft: #f3ead6;
+  --sev-3-on: #7a5824; /* amber       */
+  --sev-4: #c2854f;
+  --sev-4-soft: #f1e4d4;
+  --sev-4-on: #744d22; /* orange      */
+  --sev-5: #b56b50;
+  --sev-5-soft: #efddd5;
+  --sev-5-on: #6c3d28; /* warm clay   */
+}
+[data-theme="dark"] {
+  --sev-0: #6cae93;
+  --sev-0-soft: #18271f;
+  --sev-0-on: #95d1b4;
+  --sev-1: #9bbc6c;
+  --sev-1-soft: #20280f;
+  --sev-1-on: #c0d394;
+  --sev-2: #c6bc6a;
+  --sev-2-soft: #26260f;
+  --sev-2-on: #dad590;
+  --sev-3: #d3b069;
+  --sev-3-soft: #282210;
+  --sev-3-on: #e4c68a;
+  --sev-4: #cf9a63;
+  --sev-4-soft: #271d12;
+  --sev-4-on: #e2b486;
+  --sev-5: #cc8068;
+  --sev-5-soft: #271812;
+  --sev-5-on: #e2a48f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --sev-0: #6cae93;
+    --sev-0-soft: #18271f;
+    --sev-0-on: #95d1b4;
+    --sev-1: #9bbc6c;
+    --sev-1-soft: #20280f;
+    --sev-1-on: #c0d394;
+    --sev-2: #c6bc6a;
+    --sev-2-soft: #26260f;
+    --sev-2-on: #dad590;
+    --sev-3: #d3b069;
+    --sev-3-soft: #282210;
+    --sev-3-on: #e4c68a;
+    --sev-4: #cf9a63;
+    --sev-4-soft: #271d12;
+    --sev-4-on: #e2b486;
+    --sev-5: #cc8068;
+    --sev-5-soft: #271812;
+    --sev-5-on: #e2a48f;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   5b. SEVERITY RAMP — COLOR-VISION ASSIST  (<html data-cvd="assist">)
+   Color-vision assist ramp: blue ↔ orange axis + strictly monotone lightness,
+   for color-vision deficiencies (red-green / blue-yellow / achromatopsia).
+   Set by the useColorVision hook (src/a11y/useColorVision.ts) and the index.html
+   no-flash script.
+   Light mode: lightness decreases monotonically (more severe = darker).
+   Dark mode: increases monotonically (more severe = more prominent on dark bg).
+   Guarded by src/design/sevMonotonic.test.ts — monotonicity must be preserved.
+
+   Also syncs the site-wide accent to the same blue–orange axis to maintain the
+   "accent color ↔ component color" relationship
+   (standard: blue accent ↔ blue sev-0; assist: blue accent ↔ blue sev-0):
+   - --accent family (hover / press / soft / softer / on-soft / ring) → calm blue
+   - --positive / --caution (trend chart MID improvement / worsening) → blue / amber-brown
+   - --danger → warm amber-brown (replaces the red-clay tone, no longer muddy for red-green CVD)
+
+   Selector order = cascade order: light block first, dark block after
+   (same specificity → dark wins), media-query fallback block has the highest specificity,
+   handling the "follow-OS + assist" combination.
+   -------------------------------------------------------------------------- */
+[data-cvd="assist"]:root,
+[data-cvd="assist"][data-theme="light"] {
+  --sev-0: #6f9fcf;
+  --sev-0-soft: #e8eff7;
+  --sev-0-on: #2f567a; /* blue        */
+  --sev-1: #6b8caf;
+  --sev-1-soft: #e6ecf2;
+  --sev-1-on: #34506b; /* slate blue  */
+  --sev-2: #82796a;
+  --sev-2-soft: #ebe8e1;
+  --sev-2-on: #50493a; /* warm taupe  */
+  --sev-3: #946238;
+  --sev-3-soft: #f0e5d6;
+  --sev-3-on: #6b431e; /* amber brown */
+  --sev-4: #7e4f28;
+  --sev-4-soft: #eddcc8;
+  --sev-4-on: #5e3a16; /* deep brown  */
+  --sev-5: #693d1e;
+  --sev-5-soft: #e8d3bd;
+  --sev-5-on: #4e2e10; /* dark brown  */
+
+  /* Accent: calm blue (white text contrast maintained) */
+  --accent: #35699c;
+  --accent-hover: #2f5d8b;
+  --accent-press: #284f76;
+  --accent-soft: #e4ecf4;
+  --accent-softer: #eef3f8;
+  --accent-on-soft: #28507a;
+  --ring: #35699c;
+
+  /* Feedback: same blue–orange axis */
+  --positive: #3d6fa8;
+  --positive-soft: #e3ecf5;
+  --caution: #96591e;
+  --caution-soft: #f2e5d3;
+  --danger: #a04e22;
+  --danger-soft: #f0dfd0;
+}
+[data-cvd="assist"][data-theme="dark"] {
+  --sev-0: #57789a;
+  --sev-0-soft: #16222e;
+  --sev-0-on: #a3c4e4;
+  --sev-1: #6889a8;
+  --sev-1-soft: #1a2531;
+  --sev-1-on: #b0cce7;
+  --sev-2: #9b9583;
+  --sev-2-soft: #232221;
+  --sev-2-on: #d1cbbe;
+  --sev-3: #c9a463;
+  --sev-3-soft: #2a2414;
+  --sev-3-on: #e7c98f;
+  --sev-4: #dfb276;
+  --sev-4-soft: #2f2716;
+  --sev-4-on: #f2d5a4;
+  --sev-5: #f1c791;
+  --sev-5-soft: #342b18;
+  --sev-5-on: #fbe3be;
+
+  /* Accent: bright blue (hover/press lightens in dark mode) */
+  --accent: #7fa8d4;
+  --accent-hover: #94b7dc;
+  --accent-press: #a9c6e4;
+  --accent-soft: #1c2836;
+  --accent-softer: #18222e;
+  --accent-on-soft: #a9caec;
+  --ring: #7fa8d4;
+
+  /* Feedback: same blue–orange axis */
+  --positive: #7fa8d4;
+  --positive-soft: #16222e;
+  --caution: #dba45c;
+  --caution-soft: #2c2414;
+  --danger: #d89058;
+  --danger-soft: #2c2013;
+}
+@media (prefers-color-scheme: dark) {
+  [data-cvd="assist"]:root:not([data-theme]) {
+    --sev-0: #57789a;
+    --sev-0-soft: #16222e;
+    --sev-0-on: #a3c4e4;
+    --sev-1: #6889a8;
+    --sev-1-soft: #1a2531;
+    --sev-1-on: #b0cce7;
+    --sev-2: #9b9583;
+    --sev-2-soft: #232221;
+    --sev-2-on: #d1cbbe;
+    --sev-3: #c9a463;
+    --sev-3-soft: #2a2414;
+    --sev-3-on: #e7c98f;
+    --sev-4: #dfb276;
+    --sev-4-soft: #2f2716;
+    --sev-4-on: #f2d5a4;
+    --sev-5: #f1c791;
+    --sev-5-soft: #342b18;
+    --sev-5-on: #fbe3be;
+    --accent: #7fa8d4;
+    --accent-hover: #94b7dc;
+    --accent-press: #a9c6e4;
+    --accent-soft: #1c2836;
+    --accent-softer: #18222e;
+    --accent-on-soft: #a9caec;
+    --ring: #7fa8d4;
+    --positive: #7fa8d4;
+    --positive-soft: #16222e;
+    --caution: #dba45c;
+    --caution-soft: #2c2414;
+    --danger: #d89058;
+    --danger-soft: #2c2013;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   6. SPACING · RADII · ELEVATION · MOTION
+   -------------------------------------------------------------------------- */
+:root {
+  --space-1: 0.25rem; /*  4 */
+  --space-2: 0.5rem; /*  8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.5rem; /* 24 */
+  --space-6: 2rem; /* 32 */
+  --space-7: 3rem; /* 48 */
+  --space-8: 4rem; /* 64 */
+
+  /* Semantic spacing — same role → same value.
+     --gap-block: vertical rhythm between sections within a page. */
+  --gap-block: 1.375rem; /* 22 — section ↔ section */
+
+  --r-sm: 6px; /* chips, small controls       */
+  --r-md: 10px; /* buttons, inputs             */
+  --r-lg: 14px; /* cards, panels               */
+  --r-xl: 20px; /* hero / large containers     */
+  --r-full: 999px;
+
+  /* Layout */
+  --measure: 68ch; /* comfortable reading width            */
+  --container: 72rem; /* max app width                        */
+  --tap: 44px; /* minimum hit target                   */
+
+  /* Effects */
+  --frost-filter: saturate(1.4) blur(10px); /* Shared frosted-glass filter (top bar / popovers / drawer / toolbar / bottom action bar) */
+
+  /* Motion — calm, no bounce. Fades & gentle slides only.
+     reduced-motion fallback has a single source: setting all durations to 0 below
+     (equivalent to instant final state) — no per-component animation:none needed. */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* soft ease-out      */
+  --dur-1: 120ms; /* hover / press feedback   */
+  --dur-2: 220ms; /* enter / state change     */
+  --dur-3: 360ms; /* page / question transition */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   7. SEMANTIC ELEMENT STYLES (opt-in via .ds-prose or applied to base tags)
+   Keep these as utilities so the design system documents the intended scale.
+   -------------------------------------------------------------------------- */
+.ds-display {
+  font-family: var(--font-ui);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+h1,
+.ds-h1 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+h2,
+.ds-h2 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+h3,
+.ds-h3 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+p,
+.ds-p {
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  text-wrap: pretty;
+}
+.ds-lead {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+}
+.ds-small,
+small {
+  font-size: var(--fs-sm);
+  color: var(--fg-2);
+}
+.ds-caption {
+  font-size: var(--fs-xs);
+  color: var(--fg-3);
+  line-height: var(--lh-snug);
+}
+.ds-overline {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+code,
+.ds-code {
+  font-family: var(--font-mono);
+  font-feature-settings: var(--num);
+}
+/* Numbers — scores, counts, dates — use the sans with tabular lining figures.
+   More refined than mono for display, still column-aligned. */
+.ds-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings:
+    "tnum" 1,
+    "lnum" 1;
+}
+
+/* Focus ring — visible, calm, consistent. */
+.ds-focus:focus-visible,
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
